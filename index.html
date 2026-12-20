@@ -3,7 +3,7 @@
 <title>Xshare — Your Career Launched</title>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
 <style>
-:root{--b:#2563eb;--b2:#1d4ed8;--bs:#eaf1ff;--bl:rgba(37,99,235,.24);--k:#0b0f1a;--p:#f6f8fc;--ln:rgba(11,15,26,.14);--m:#5b6478;--d:"Plus Jakarta Sans",Inter,sans-serif;--s:"Instrument Serif",Georgia,serif;--mo:"JetBrains Mono",monospace}
+:root{--b:#2563eb;--b2:#1d4ed8;--bs:#eaf1ff;--bl:rgba(37,99,235,.24);--k:#0b0f1a;--p:#f6f8fc;--ln:rgba(11,15,26,.14);--m:#434c61;--m2:#2a3246;--d:"Plus Jakarta Sans",Inter,sans-serif;--s:"Instrument Serif",Georgia,serif;--mo:"JetBrains Mono",monospace}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;font-family:Inter,sans-serif;color:var(--k);background:radial-gradient(circle at 50% 0,rgba(37,99,235,.1),transparent 55%),#e9edf5}
 button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit}
@@ -274,6 +274,225 @@ footer b{display:block;color:var(--k);font:800 17px var(--d)}
 .jm-hub-tags{display:flex;gap:4px;margin-top:5px;flex-wrap:wrap}
 .jm-hub-tags span{font-size:9px;padding:2px 6px;border-radius:6px;background:#fff;border:1px solid rgba(17,17,17,.08);color:#52525b}
 .jm-go{margin-left:auto;width:30px;height:30px;border-radius:50%;background:#fff;border:1px solid rgba(17,17,17,.12);display:grid;place-items:center;flex:none;color:#111;font-size:13px}
+/* ===== PRD v2: Human-crafted real-product UI additions ===== */
+/* A11 contrast & readability floor */
+.cd p,.au small,.jb-meta,.jb-age,.pg>p{color:var(--m2)}
+.au small,.jb-age,.jb-meta,.fl button,.tags span,.jb-tags span{font-size:11.5px}
+/* A15 scrollable filter ribbon with right-edge fade */
+.fl-wrap{position:relative;margin-bottom:10px}
+.fl-wrap::after{content:"";position:absolute;top:0;right:0;bottom:2px;width:28px;background:linear-gradient(90deg,rgba(246,248,252,0),var(--p) 88%);pointer-events:none}
+.fl-wrap .fl{margin-bottom:0;padding-right:26px;scroll-behavior:smooth;-webkit-overflow-scrolling:touch}
+.fl button{font-weight:600;border-color:rgba(11,15,26,.16)}
+.fl button.on{background:#0b0f1a;color:#fff;border-color:#0b0f1a;box-shadow:0 2px 6px rgba(11,15,26,.16)}
+/* A14 active filter chips bar */
+.af-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;font-size:11.5px;color:var(--m2)}
+.af-chips{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.af-chip{display:inline-flex;align-items:center;gap:4px;background:var(--bs);color:var(--b2);border:1px solid var(--bl);border-radius:99px;padding:3px 9px;font-size:11px;font-weight:600}
+.af-clear{font-size:11.5px;font-weight:700;color:var(--b);white-space:nowrap}
+/* A1 onboarding intro screens */
+#intro{background:#f6f8fc;display:flex;flex-direction:column;justify-content:space-between;padding:24px 22px 28px;z-index:25}
+.in-top{display:flex;justify-content:space-between;align-items:center}
+.in-brand{display:flex;align-items:center;gap:7px;font:800 16px var(--d);color:var(--k)}
+.in-skip{font-size:12.5px;font-weight:600;color:var(--m);padding:6px 10px;border-radius:99px}
+.in-skip:hover{background:#e9edf5;color:var(--k)}
+.in-stage{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:12px 6px}
+.in-card{width:100%;max-width:300px;background:#fff;border:1px solid var(--ln);border-radius:20px;padding:20px 18px;margin-bottom:26px;box-shadow:0 10px 28px rgba(11,15,26,.06);text-align:left;animation:vin .35s cubic-bezier(.22,1,.36,1)}
+.in-kicker{display:inline-block;font:600 10px var(--mo);letter-spacing:.06em;text-transform:uppercase;color:var(--b);background:var(--bs);padding:4px 9px;border-radius:99px;margin-bottom:10px}
+.in-h{font:400 32px/1.05 var(--s);color:var(--k);margin-bottom:10px}
+.in-p{font-size:13.5px;line-height:1.55;color:var(--m);max-width:310px}
+.in-dots{display:flex;justify-content:center;gap:6px;margin-bottom:18px}
+.in-dots i{width:7px;height:7px;border-radius:99px;background:rgba(11,15,26,.16);transition:.25s}
+.in-dots i.on{width:22px;background:var(--b)}
+/* B2 splash live line */
+.splash-live{position:absolute;bottom:48px;left:18px;right:18px;text-align:center;font-size:11.5px;font-weight:600;color:rgba(255,255,255,.88);z-index:5;letter-spacing:.01em;text-shadow:0 2px 8px rgba(0,0,0,.6)}
+.splash-live i{display:inline-block;width:6px;height:6px;border-radius:50%;background:#4ade80;margin-right:6px;vertical-align:middle}
+/* A2 + B6 + A20 Experience card upgrade */
+.co-logo-sq{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font:800 14px var(--d);color:#fff;flex:none;box-shadow:0 3px 10px rgba(11,15,26,.12)}
+.exp-co-h{font:800 16px/1.18 var(--d);color:var(--k);display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.exp-role-sub{font-size:12.5px;font-weight:600;color:var(--m2);margin-top:2px}
+.vf-pill{display:inline-flex;align-items:center;gap:3px;font:600 9.5px var(--mo);padding:2.5px 7px;border-radius:99px;letter-spacing:.02em;white-space:nowrap}
+.vf-pill.yes{background:#ecfdf5;color:#065f46;border:1px solid rgba(5,150,105,.25)}
+.vf-pill.no{background:#f1f5f9;color:#475569;border:1px solid rgba(71,85,105,.22)}
+.sec-pill{font:600 9.5px var(--mo);padding:2px 7px;border-radius:6px;background:#f1f5f9;color:#334155}
+.prep-lnk{font-size:11px;font-weight:700;color:var(--b);padding:4px 8px;border-radius:8px;background:var(--bs)}
+/* B3 Question of the day card on Home */
+.dq-card{margin:12px 16px 6px;background:#fff;border:1px solid var(--ln);border-radius:18px;padding:15px;box-shadow:0 4px 14px rgba(11,15,26,.04)}
+.dq-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.dq-tag{font:600 10px var(--mo);letter-spacing:.05em;text-transform:uppercase;color:#fff;background:#0b0f1a;padding:3px 9px;border-radius:99px}
+.dq-streak{font-size:11px;font-weight:700;color:var(--b)}
+.dq-q{font:700 14px/1.4 var(--d);color:var(--k);margin-bottom:10px}
+.dq-opt{width:100%;text-align:left;padding:9px 12px;border-radius:11px;border:1px solid var(--ln);background:var(--p);font-size:12.5px;font-weight:600;color:var(--k);margin-bottom:6px;display:flex;justify-content:space-between;align-items:center;gap:8px;transition:.16s}
+.dq-opt:hover{border-color:var(--b)}
+.dq-opt.right{background:#ecfdf5;border-color:#10b981;color:#065f46}
+.dq-opt.wrong{background:#fef2f2;border-color:#ef4444;color:#991b1b}
+.dq-exp{margin-top:8px;padding:10px 12px;border-radius:11px;background:var(--bs);font-size:12px;line-height:1.48;color:#1e293b}
+/* A7 Recommended for you row */
+.rec-row{display:flex;gap:10px;overflow-x:auto;padding:2px 16px 8px;scrollbar-width:none}
+.rec-row::-webkit-scrollbar{display:none}
+.rec-card{flex:0 0 210px;background:#fff;border:1px solid var(--ln);border-radius:16px;padding:12px;text-align:left;box-shadow:0 2px 8px rgba(11,15,26,.04);transition:.18s}
+.rec-card:hover{border-color:var(--b);transform:translateY(-2px)}
+.rec-card small{font:600 9.5px var(--mo);color:var(--b);text-transform:uppercase;display:block;margin-bottom:4px}
+.rec-card b{font:700 13.5px/1.25 var(--d);color:var(--k);display:block;margin-bottom:3px}
+.rec-card span{font-size:11.5px;color:var(--m)}
+/* A6/A16/B1/B5 Events (Hackathons & Case Comps) */
+.ev-seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:#e9edf5;padding:4px;border-radius:12px;margin-bottom:12px}
+.ev-seg button{padding:8px 10px;border-radius:9px;font-size:12.5px;font-weight:700;color:var(--m);transition:.18s}
+.ev-seg button.on{background:#fff;color:var(--k);box-shadow:0 2px 6px rgba(11,15,26,.08)}
+.ev-card{background:#fff;border:1px solid var(--ln);border-radius:16px;padding:14px;margin-bottom:11px;transition:.18s}
+.ev-card.past{opacity:.78;background:#f8fafc}
+.ev-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:6px}
+.ev-title{font:700 15px/1.25 var(--d);color:var(--k)}
+.ev-dl{font:600 10px var(--mo);padding:3px 8px;border-radius:99px;white-space:nowrap}
+.ev-dl.urgent{background:#fef2f2;color:#b91c1c;border:1px solid rgba(185,28,28,.2)}
+.ev-dl.open{background:#ecfdf5;color:#065f46;border:1px solid rgba(6,95,70,.2)}
+.ev-dl.closed{background:#e2e8f0;color:#475569}
+.ev-elig{font-size:12px;color:var(--m2);margin:6px 0 8px;line-height:1.45}
+.ev-meta{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.ev-meta span{font-size:11px;font-weight:600;background:#f1f5f9;color:#334155;padding:3px 8px;border-radius:8px}
+.ev-ft{display:flex;gap:7px;flex-wrap:wrap;padding-top:9px;border-top:1px dashed var(--ln)}
+.ev-btn{padding:6px 12px;border-radius:99px;font-size:11.5px;font-weight:600;background:var(--b);color:#fff}
+.ev-btn.sec{background:#f1f5f9;color:var(--k);border:1px solid var(--ln)}
+.ev-btn.trk{background:#ecfdf5;color:#065f46;border:1px solid rgba(5,150,105,.25)}
+/* A13/A19/B8 Arcade Hub */
+.ar-game{background:#fff;border:1px solid var(--ln);border-radius:16px;padding:13px;margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ar-game b{font:700 14.5px var(--d);display:block;color:var(--k)}
+.ar-game small{font-size:12px;color:var(--m)}
+.ar-btns{display:flex;gap:6px;align-items:center}
+.ar-help{width:30px;height:30px;border-radius:50%;border:1px solid var(--ln);background:var(--p);font:700 13px var(--d);color:var(--k)}
+.lb-box{background:#fff;border:1px solid var(--ln);border-radius:16px;padding:14px;margin-top:12px}
+.lb-row{display:flex;align-items:center;justify-content:space-between;padding:8px 10px;border-radius:10px;margin-bottom:5px;background:var(--p);font-size:12.5px}
+.lb-row.me{background:var(--bs);border:1px solid var(--bl);font-weight:700}
+.lb-rk{font:700 12px var(--mo);width:26px;color:var(--b)}
+.lb-off{background:#fef3c7;border:1px solid #f59e0b44;color:#92400e;border-radius:10px;padding:8px 10px;font-size:11.5px;margin-bottom:9px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+/* A18 quoted reply inside experience chat */
+.msg-box{background:#fff;border:1px solid var(--ln);border-radius:12px;padding:10px 12px;margin-bottom:8px;font-size:12.5px}
+.msg-quote{border-left:3px solid var(--b);background:var(--p);padding:5px 8px;border-radius:6px;font-size:11px;color:var(--m);margin-bottom:5px}
+.msg-ft{display:flex;justify-content:space-between;align-items:center;margin-top:6px}
+.msg-act{font-size:11px;font-weight:700;color:var(--b);margin-right:10px}
+.msg-act.warn{color:#b91c1c}
+/* A4 moderation notice */
+.mod-note{font-size:11.5px;color:#475569;background:#f1f5f9;border-radius:10px;padding:7px 10px;margin-bottom:10px;border:1px solid var(--ln)}
+/* B4 tracker status pill */
+.tr-sel{font:600 11px var(--mo);padding:4px 8px;border-radius:8px;border:1px solid var(--ln);background:var(--bs);color:var(--b2)}
+/* ===== Human-crafted real-product restraint pass ===== */
+:root{--p:#f5f6f8;--ln:#e4e7ec;--m:#4b5563;--m2:#344054;--b:#1d4ed8;--bs:#eff4ff;--bl:rgba(29,78,216,.18);--k:#111827;--mo:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+html,body{background:#e6e8ec}
+@media(min-width:520px){.phone{border-radius:36px;box-shadow:0 0 0 8px #111827,0 24px 60px rgba(17,24,39,.18)}}
+header{height:56px;background:#ffffff;border-bottom:1px solid #e4e7ec;backdrop-filter:none}
+.ib{width:34px;height:34px;border-radius:9px;border:1px solid #e4e7ec;background:#fff;color:#344054;margin-left:5px}
+.ib:hover{background:#f9fafb}
+.dot{top:-3px;right:-3px;background:#dc2626;font-size:9px;font-weight:700;padding:1.5px 4.5px;border:1.5px solid #fff}
+nav{height:62px;background:#ffffff;border-top:1px solid #e4e7ec}
+nav button{font-size:10.5px;font-weight:500;color:#667085}
+nav button.on{color:#1d4ed8;font-weight:600}
+nav button.on::before{width:20px;height:2px;background:#1d4ed8}
+
+/* Kill AI light-sweep shimmer animations */
+.bp::after,.jb-live::after{display:none!important;animation:none!important}
+
+/* Calm real-world cards & buttons */
+.hero{padding:26px 20px 20px;background:#ffffff;border-bottom:1px solid #e4e7ec}
+.pill{background:#f2f4f7;border:1px solid #e4e7ec;color:#344054;font-size:11px;font-weight:600;padding:5px 12px;margin-bottom:14px}
+.pill i{width:6px;height:6px;background:#16a34a;animation:none}
+h1.t{font-family:var(--d);font-size:30px;font-weight:800;line-height:1.12;letter-spacing:-.035em;margin-bottom:10px}
+h1.t em,h2.t em{font-style:normal;color:#1d4ed8}
+h2.t{font-family:var(--d);font-size:22px;font-weight:800;line-height:1.2;letter-spacing:-.03em}
+.hero p,.why p{font-size:13.5px;line-height:1.5;color:#4b5563;margin-bottom:16px}
+.btn{height:44px;border-radius:10px;font-size:14px;font-weight:600}
+.bp{background:#1d4ed8;color:#fff;box-shadow:0 1px 2px rgba(16,24,40,.08)}
+.bp:hover{background:#1e40af}
+.bs{background:#fff;border:1px solid #d0d5dd;color:#111827}
+.bs:hover{background:#f9fafb}
+
+/* Flat solid dark surfaces instead of glowing AI gradients */
+.fc{background:#111827!important;border:1px solid #1f2937;border-radius:14px;height:148px;box-shadow:0 2px 6px rgba(16,24,40,.12)}
+.tg{background:#2563eb;border-radius:5px;font-size:10px;font-weight:600}
+.stats div{border-radius:12px;border:1px solid #e4e7ec;box-shadow:none}
+.stats b{font-size:20px}
+.bn,.vibe,.hr,.jb-live{background:#111827!important;border:1px solid #1f2937;border-radius:14px;box-shadow:none}
+.bn button{border-radius:8px;background:#2563eb;font-size:12px;font-weight:600;padding:8px 12px}
+.cta{background:#111827!important;border-radius:14px;padding:22px 18px;margin:6px 16px 18px}
+.cta::before,.cta::after{display:none!important}
+.cta h3{font-family:var(--d);font-size:21px;font-weight:800;line-height:1.2;letter-spacing:-.025em}
+.cta .bp{border-radius:8px;height:40px}
+
+/* Real page headings (consistent sans instead of mixing 4 fonts) */
+.pg{padding:14px 16px 24px}
+.pg h1{font-family:var(--d);font-size:24px;font-weight:800;letter-spacing:-.03em;line-height:1.15}
+.pg>p{font-size:13px;color:#4b5563;margin:3px 0 12px}
+
+/* Crisp flat cards */
+.cd,.jb-card,.ev-card,.dq-card,.cp,.poll,.ar-game,.lb-box,.rec-card,.jm-card{border-radius:14px;border:1px solid #e4e7ec;box-shadow:0 1px 2px rgba(16,24,40,.04);transition:border-color .15s,background .15s}
+.cd:hover,.jb-card:hover,.ev-card:hover{border-color:#cbd5e1;box-shadow:0 2px 6px rgba(16,24,40,.05);transform:none}
+.cd.new{border-color:#1d4ed8;box-shadow:0 0 0 1px rgba(29,78,216,.2)}
+.ft,.jb-ft,.ev-ft{border-top:1px solid #eaecf0;border-style:solid none none none}
+
+/* Restrained badges & pills (no neon mono hacker look) */
+.bd,.dq-tag,.vf-pill,.sec-pill,.ev-dl,.jb-badge,.tp{font-family:Inter,sans-serif;font-weight:600;letter-spacing:0;text-transform:none}
+.bd{background:#f2f4f7;color:#344054;font-size:11px;padding:3px 8px;border-radius:6px}
+.dq-tag{background:#eff4ff;color:#1d4ed8;font-size:10.5px;border-radius:6px}
+.vf-pill.yes{background:#ecfdf3;color:#027a48;border-color:#abefc6}
+.vf-pill.no{background:#f2f4f7;color:#475467;border-color:#d0d5dd}
+.tags span,.jb-tags span{background:#f2f4f7!important;border:1px solid #eaecf0;color:#344054;border-radius:6px;font-size:11px;padding:3px 8px}
+.tags span.c{background:#111827!important;color:#fff;border-color:#111827}
+.sm{border-radius:7px;background:#f2f4f7;color:#344054;font-size:11.5px;font-weight:600;padding:5px 10px}
+.sm.on{background:#eff4ff;color:#1d4ed8}
+.rd,.jb-apply,.ev-btn{border-radius:8px;font-size:11.5px;font-weight:600;padding:6px 12px}
+.ev-btn.sec{background:#fff;border:1px solid #d0d5dd;color:#344054}
+.prep-lnk{border-radius:6px;font-size:11px;font-weight:600}
+.sr{height:40px;border-radius:10px;border:1px solid #d0d5dd;background:#fff}
+.sr:focus-within{border-color:#1d4ed8;box-shadow:0 0 0 3px rgba(29,78,216,.1)}
+.fi{border-radius:9px;border:1px solid #d0d5dd;padding:9px 11px}
+.fl button{border-radius:999px;padding:6px 12px;font-size:12px;font-weight:500;border:1px solid #d0d5dd;color:#344054;background:#fff}
+.fl button.on{background:#111827;color:#fff;border-color:#111827;box-shadow:none}
+.fab{width:48px;height:48px;border-radius:14px;background:#1d4ed8;box-shadow:0 4px 12px rgba(29,78,216,.28);font-size:24px}
+
+/* Bottom sheets */
+.sh{border-radius:18px 18px 0 0;background:#ffffff}
+.sh .hd{padding:14px 16px 11px;border-bottom:1px solid #e4e7ec}
+.sh .hd b{font-size:15.5px;font-weight:700}
+.sh .hd button{background:#f2f4f7;color:#344054;border-radius:8px}
+.row{border-radius:10px;border:1px solid #e4e7ec;background:#fff}
+.tl div{border-radius:10px;border:1px solid #e4e7ec}
+.in-card{border-radius:14px;box-shadow:0 2px 10px rgba(16,24,40,.05)}
+.in-h{font-family:var(--d);font-size:25px;font-weight:800;letter-spacing:-.03em;line-height:1.15}
+.in-kicker{font-family:Inter,sans-serif;text-transform:none;letter-spacing:0;font-weight:600;font-size:11px;border-radius:6px}
+.jb-bar{height:4px;background:#eaecf0}
+.jb-bar i{background:#1d4ed8}
+.jb-sp{background:#111827!important;border-radius:12px}
+.jb-sp-glow{display:none}
+footer{background:#ffffff;border-top:1px solid #e4e7ec;color:#4b5563}
+.india{border-radius:8px;box-shadow:none;background:#f9fafb;border:1px solid #e4e7ec;border-top:3px solid;border-image:linear-gradient(90deg,#f59e0b 33%,#e4e7ec 33% 66%,#138808 66%) 1}
+.jm-city{font-family:var(--d);font-size:26px;font-weight:800;letter-spacing:-.03em}
+.jm-call{border-radius:10px;box-shadow:0 4px 12px rgba(16,24,40,.08);animation:none}
+.jm-hub{border-radius:12px}
+.toast{border-radius:8px;font-size:12px;font-weight:500;padding:8px 14px}
+
+/* Keep the vibrant 8-card feature grid crisp and clean */
+.tile{border-radius:16px;box-shadow:0 2px 8px rgba(16,24,40,.1)}
+.tile:hover{transform:translateY(-2px);box-shadow:0 6px 14px rgba(16,24,40,.14)}
+/* interactive roaming boy mascot */
+.buddy{position:absolute;left:0;top:0;width:58px;height:auto;z-index:35;pointer-events:none;will-change:transform;transition:transform 2.2s cubic-bezier(.35,.08,.25,1)}
+.buddy.fast{transition:transform .95s cubic-bezier(.22,1,.36,1)}
+.buddy-hit{position:relative;width:58px;pointer-events:auto;cursor:pointer;display:flex;flex-direction:column;align-items:center;background:none;border:0;padding:0;-webkit-tap-highlight-color:transparent}
+.buddy-img{width:54px;height:auto;display:block;filter:drop-shadow(0 6px 10px rgba(11,15,26,.22));transform-origin:50% 92%;animation:boyWalk .56s ease-in-out infinite}
+.buddy.flip .buddy-img{transform:scaleX(-1)}
+.buddy.jumping .buddy-img{animation:boyJump .62s cubic-bezier(.22,1,.36,1)}
+@keyframes boyWalk{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-6px) rotate(3deg)}}
+@keyframes boyJump{0%{transform:translateY(0) scale(1)}30%{transform:translateY(4px) scale(1.1,.86)}55%{transform:translateY(-36px) scale(.94,1.08) rotate(-5deg)}80%{transform:translateY(-10px) scale(1.02,.98) rotate(3deg)}100%{transform:translateY(0) scale(1)}}
+.buddy-sh{width:30px;height:7px;border-radius:50%;background:rgba(11,15,26,.2);margin-top:-3px;transition:transform .3s,opacity .3s}
+.buddy.jumping .buddy-sh{transform:scale(.5);opacity:.45}
+.buddy-say{position:absolute;bottom:100%;left:50%;transform:translate(-50%,-8px) scale(.86);width:205px;background:#fff;color:#0b0f1a;border:1.5px solid #0b0f1a;border-radius:16px;padding:10px 11px 9px;font-size:11.5px;line-height:1.38;font-weight:600;box-shadow:0 12px 28px rgba(11,15,26,.22);opacity:0;pointer-events:none;transition:opacity .22s,transform .26s cubic-bezier(.34,1.56,.64,1);text-align:left;z-index:36}
+.buddy-say.on{opacity:1;pointer-events:auto;transform:translate(-50%,-10px) scale(1)}
+.buddy-say.left{left:8px;transform:translate(0,-8px) scale(.86)}.buddy-say.left.on{transform:translate(0,-10px) scale(1)}
+.buddy-say.right{left:auto;right:8px;transform:translate(0,-8px) scale(.86)}.buddy-say.right.on{transform:translate(0,-10px) scale(1)}
+.buddy-say.below{bottom:auto;top:100%;transform:translate(-50%,8px) scale(.86)}.buddy-say.below.on{transform:translate(-50%,10px) scale(1)}
+.buddy-say.below.left{left:8px;transform:translate(0,8px) scale(.86)}.buddy-say.below.left.on{transform:translate(0,10px) scale(1)}
+.buddy-say.below.right{left:auto;right:8px;transform:translate(0,8px) scale(.86)}.buddy-say.below.right.on{transform:translate(0,10px) scale(1)}
+.buddy-say-btns{display:flex;gap:5px;margin-top:7px}
+.buddy-say-btns button{flex:1;padding:5px 7px;border-radius:99px;font-size:10px;font-weight:700;background:#2563eb;color:#fff;cursor:pointer}
+.buddy-say-btns button.alt{background:#0b0f1a}
+.buddy-x{position:absolute;top:5px;right:7px;font-size:13px;color:#64748b;font-weight:700;cursor:pointer}
 </style></head><body>
 <div class="phone" id="phone">
 <svg width="0" height="0" style="position:absolute"><defs><linearGradient id="g" x1="0" y1="0" x2=".85" y2="1"><stop offset="0" stop-color="#93c5fd"/><stop offset=".5" stop-color="#3b82f6"/><stop offset="1" stop-color="#1d4ed8"/></linearGradient></defs></svg>
@@ -349,13 +568,27 @@ footer b{display:block;color:var(--k);font:800 17px var(--d)}
   <svg width="64" height="64" viewBox="0 0 120 120" aria-label="XShare"><path d="M27.5 41.5H41.2L51.4 56.6 61.6 41.5H75L58.4 64.9 76 89.5H62.1L51.3 73.5 40.5 89.5H26.8L44.3 64.9Z" fill="#fff"/><path d="M63 23.5H88.5C92.4 23.5 95 26.1 95 30V55.5C95 57.9 93.1 59.8 90.7 59.8H87.2C84.8 59.8 82.9 57.9 82.9 55.5V35.6H63C60.6 35.6 58.7 33.7 58.7 31.3V27.8C58.7 25.4 60.6 23.5 63 23.5Z" fill="url(#g)"/></svg>
  </div>
 
+ <div class="splash-live"><i></i>35 new experiences this week &middot; Direct notes from verified seniors</div>
  <div class="splash-tap">Tap anywhere to enter</div>
  <div class="bar"><i></i></div>
 </section>
 
+<!-- A1: Skippable First-Launch Intro Screens -->
+<section class="scr" id="intro" aria-label="Welcome to XShare">
+ <div class="in-top">
+  <div class="in-brand"><span class="mini" style="width:26px;height:26px;border-radius:7px"><svg width="17" height="17" viewBox="0 0 120 120"><path d="M27.5 41.5H41.2L51.4 56.6 61.6 41.5H75L58.4 64.9 76 89.5H62.1L51.3 73.5 40.5 89.5H26.8L44.3 64.9Z" fill="#fff"/><path d="M63 23.5H88.5C92.4 23.5 95 26.1 95 30V55.5C95 57.9 93.1 59.8 90.7 59.8H87.2C84.8 59.8 82.9 57.9 82.9 55.5V35.6H63C60.6 35.6 58.7 33.7 58.7 31.3V27.8C58.7 25.4 60.6 23.5 63 23.5Z" fill="url(#g)"/></svg></span>XShare</div>
+  <button class="in-skip" id="inSkip" type="button">Skip</button>
+ </div>
+ <div class="in-stage" id="inStage"></div>
+ <div>
+  <div class="in-dots" id="inDots"></div>
+  <button class="btn bp" id="inNext" type="button">Next</button>
+ </div>
+</section>
+
 <section class="scr" id="app">
  <header><div class="br"><span class="mini"><svg width="22" height="22" viewBox="0 0 120 120"><path d="M27.5 41.5H41.2L51.4 56.6 61.6 41.5H75L58.4 64.9 76 89.5H62.1L51.3 73.5 40.5 89.5H26.8L44.3 64.9Z" fill="#fff"/><path d="M63 23.5H88.5C92.4 23.5 95 26.1 95 30V55.5C95 57.9 93.1 59.8 90.7 59.8H87.2C84.8 59.8 82.9 57.9 82.9 55.5V35.6H63C60.6 35.6 58.7 33.7 58.7 31.3V27.8C58.7 25.4 60.6 23.5 63 23.5Z" fill="url(#g)"/></svg></span>XShare</div>
- <div><button class="ib" id="bn">🔔<span class="dot" id="nb">9+</span></button><button class="ib" id="bp">👤</button><button class="ib" id="bh">⌂</button></div></header>
+ <div><button class="ib" id="bsr" aria-label="Search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button><button class="ib" id="bn" aria-label="Notifications"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span class="dot" id="nb">9+</span></button><button class="ib" id="bp" aria-label="Profile"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></button></div></header>
  <div id="view"></div>
  <button class="fab" id="fab" style="display:none" aria-label="Share experience">+</button>
  <nav id="nav"></nav>
@@ -364,76 +597,300 @@ footer b{display:block;color:var(--k);font:800 17px var(--d)}
 <div class="bk" id="bk"></div>
 <div class="sh" id="sh"><div class="hd"><b id="st"></b><button id="sx">×</button></div><div class="bdy" id="sb"></div></div>
 <div class="toast" id="toast"></div>
+<!-- Interactive Roaming Boy Mascot -->
+<div class="buddy" id="buddy" style="display:none">
+ <div class="buddy-say" id="buddySay" role="dialog" aria-label="XShare buddy message">
+  <button class="buddy-x" id="buddyX" type="button" aria-label="Close">×</button>
+  <div style="padding-right:12px">&ldquo;What are you doing? Share your experience, find the job!&rdquo;</div>
+  <div class="buddy-say-btns">
+   <button type="button" id="buddyShare">Share Story</button>
+   <button type="button" class="alt" id="buddyJob">Find Job</button>
+  </div>
+ </div>
+ <button class="buddy-hit" id="buddyHit" type="button" aria-label="Tap XShare buddy">
+  <img class="buddy-img" src="assets/mascot-boy.png" alt="XShare buddy">
+  <span class="buddy-sh"></span>
+ </button>
+</div>
 </div>
 
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 let tt;const toast=m=>{const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("on"),1900)};
-function scr(n){$$(".scr").forEach(s=>s.classList.toggle("on",s.id===n));if(n==="splash")play()}
+function scr(n){$$(".scr").forEach(s=>s.classList.toggle("on",s.id===n));if(n==="splash")play();const bd=$("#buddy");if(bd){bd.style.display=n==="app"?"block":"none";if(n==="app")startBuddy();}}
 function clock(){const d=new Date();$("#ck").textContent=(d.getHours()%12||12)+":"+String(d.getMinutes()).padStart(2,"0");$("#dt").textContent=d.toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric"})}clock();setInterval(clock,15000);
-let st;function play(){clearTimeout(st);const b=$("#splash .bar i");if(b){b.style.animation="none";b.offsetHeight;b.style.animation="ld 3.4s linear forwards"}st=setTimeout(()=>{if($("#splash").classList.contains("on")){scr("app");go("home")}},3400)}
-$("#splash").onclick=()=>{clearTimeout(st);scr("app");go("home")};
+let st;
+/* A1: First-launch skippable intro state */
+const LS={get:(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch{return d}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+let profile=LS.get("xs_profile",{name:"Yashika Singh",eduType:"college",school:"",std:"12th",stream:"PCM",college:"IIT Bombay",year:"3rd Year",sector:"Tech",followed:["Google","McKinsey & Co.","Goldman Sachs"],inviteCode:"xshare.app/r/yashika-27",streak:5,xp:1420});
+let introSeen=LS.get("xs_intro_seen",false);
+let apps=LS.get("xs_apps",[{id:"j1",kind:"Job",title:"FDE Intern",org:"Google",deadline:"14 days",status:"Applied"},{id:"e1",kind:"Hackathon",title:"Smart India Hackathon",org:"MoE",deadline:"5 days",status:"Shortlisted"}]);
+let blockedUsers=LS.get("xs_blocked",[]);
+let reportedIds=LS.get("xs_reported",[]);
+let requestedCos=LS.get("xs_reqcos",[]);
+let dqAns=LS.get("xs_dq_ans",null);
+let teams=LS.get("xs_teams",{1:[{by:"Anirudh (3rd Yr)",skills:"React, Node, UI",note:"Need 1 ML person and 1 pitch lead",joined:false}],3:[{by:"Kavya (12th, PCM)",skills:"Python, Canva",note:"Looking for 2 school teammates",joined:false}]});
+let lastPostAt=0,lastPostTxt="";
+
+function afterSplash(){
+ if(!introSeen){openIntro();}else{scr("app");go("home");}
+}
+function play(){
+ clearTimeout(st);
+ const b=$("#splash .bar i");
+ if(b){b.style.animation="none";b.offsetHeight;b.style.animation="ld 3.4s linear forwards"}
+ st=setTimeout(()=>{if($("#splash").classList.contains("on"))afterSplash()},3400);
+}
+$("#splash").onclick=()=>{clearTimeout(st);afterSplash()};
 $("#open").onclick=$("#hint").onclick=()=>scr("splash");
-$("#bh").onclick=()=>{scr("launcher")};
-/* data */
-const grads=["linear-gradient(135deg,#1e1b4b,#2563eb)","linear-gradient(135deg,#0f172a,#1d4ed8)","linear-gradient(135deg,#2563eb,#38bdf8)","linear-gradient(135deg,#111827,#3b82f6)"];
+if($("#bh"))$("#bh").onclick=()=>scr("launcher");
+
+/* A1: 3 skippable intro slides */
+const SLIDES=[
+ {k:"Welcome to XShare",h:"Real interview notes,<br>not guesswork",p:"Read interview experiences grouped by company, sector and batch — from Tech and Consulting to Finance, FMCG and Core Engg.",card:`<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><b style="font:700 14px var(--d)">Google</b><span class="sec-pill">Tech</span></div><div style="font-size:12px;color:var(--m)">FDE Intern &middot; 2027 batch &middot; Posted Mar 2025</div><div style="margin-top:10px;font-size:12px;color:#334155">Structured into Summary, Rounds, Questions Asked &amp; Tips.</div>`},
+ {k:"Discover &amp; Track",h:"Jobs, hackathons &amp;<br>case comps in one place",p:"Filter strictly by eligibility (School or College), track deadlines, find teammates and save applications in one tap.",card:`<div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:6px"><b>Smart India Hackathon</b><span class="ev-dl urgent">Closes in 5d</span></div><div style="font-size:11.5px;color:var(--m)">College &middot; Team of 4&ndash;6 &middot; Rs 1L prize</div><div style="display:flex;gap:6px;margin-top:10px"><span class="ev-btn" style="font-size:10.5px;padding:4px 10px">Looking for team</span><span class="ev-btn sec" style="font-size:10.5px;padding:4px 10px">Track</span></div>`},
+ {k:"Daily Habit",h:"Practice daily &amp;<br>climb the leaderboard",p:"Answer one daily question on Home and play Arcade sprints with live Weekly, Game and My College leaderboards.",card:`<div style="font:700 13px var(--d);margin-bottom:4px">Question of the day &middot; +25 XP</div><div style="font-size:12px;color:var(--m)">2-minute aptitude or interview prep right on Home. Reset every Monday.</div>`}
+];
+let inIdx=0;
+function renderIntro(){
+ const s=SLIDES[inIdx];
+ $("#inStage").innerHTML=`<div class="in-card">${s.card}</div><span class="in-kicker">${s.k}</span><h2 class="in-h">${s.h}</h2><p class="in-p">${s.p}</p>`;
+ $("#inDots").innerHTML=SLIDES.map((_,i)=>`<i class="${i===inIdx?"on":""}"></i>`).join("");
+ $("#inNext").textContent=inIdx===SLIDES.length-1?"Start using XShare":"Next";
+}
+function openIntro(){inIdx=0;renderIntro();scr("intro")}
+function finishIntro(){introSeen=true;LS.set("xs_intro_seen",true);scr("app");go("home")}
+$("#inSkip").onclick=finishIntro;
+$("#inNext").onclick=()=>{if(inIdx<SLIDES.length-1){inIdx++;renderIntro()}else finishIntro()};
+
+/* ===== DATA (Expanded across sectors: Tech, Consulting, Finance, FMCG, Core Engg, EdTech) ===== */
+const CO_BG={Google:"#1a73e8",Amazon:"#111827",Microsoft:"#00a4ef",PhysicsWallah:"#6d28d9",Infosys:"#007cc3","McKinsey & Co.":"#051c2c",BCG:"#177b57","Goldman Sachs":"#638ec7",JPMorgan:"#2d241e","Hindustan Unilever":"#0b3d91","Tata Motors":"#1d4ed8","L&T":"#0f4c81","Smart India Hack":"#ea580c"};
 const EX=[
-{id:1,a:"XShare Verified",i:"PW",co:"PhysicsWallah",loc:"Noida",role:"Software Developer",ty:"internship",out:"Selected",ctc:"₹35K/mo",r:3,tags:["DSA","React","SQL"],txt:"Live coding on arrays and React state optimisation, plus rapid-fire DB indexing questions.",tl:[["Round 1 · Online Test","2 medium LeetCode problems and 15 CS MCQs."],["Round 2 · Technical","React hooks, REST pagination, second-highest salary SQL."],["Round 3 · Manager","Project deep dive and ownership questions."]],tip:"Know your own project architecture cold.",l:42,lk:0,sv:0},
-{id:2,a:"Aarav Verma",i:"PW",co:"PhysicsWallah",loc:"Bengaluru",role:"SDE-1",ty:"full-time",out:"Selected",ctc:"₹18 LPA",r:4,tags:["System Design","Trees"],txt:"LRU Cache implementation, a live-class notification service design and Redis trade-offs.",tl:[["Round 1 · Coding","Graph BFS and a DP coin variant."],["Round 2 · DSA","LRU cache and vertical tree traversal."],["Round 3 · HLD","Notification queue for 100K+ viewers."],["Round 4 · HR","Growth path and joining timeline."]],tip:"Talk through trade-offs before writing code.",l:68,lk:0,sv:0},
-{id:3,a:"Meera Nair",i:"G",co:"Google",loc:"Bengaluru",role:"FDE Intern, 2027",ty:"internship",out:"Selected",ctc:"₹1.1L/mo",r:3,tags:["Graphs","APIs"],txt:"Debugging messy real-world JSON pipelines and communicating clearly under ambiguity.",tl:[["Round 1 · Screen","Topological sort and a REST timeout debug."],["Round 2 · Problem Solving","Structured messy logs into metrics."],["Round 3 · Googliness","Team conflict and shipping stories."]],tip:"Ask clarifying questions early.",l:154,lk:1,sv:1},
-{id:4,a:"Rohan Das",i:"A",co:"Amazon",loc:"Hyderabad",role:"SDE Intern (6M)",ty:"internship",out:"Final Round",ctc:"₹80K/mo",r:2,tags:["DP","OOP","LP"],txt:"Leadership Principles, monotonic stack problems and clean object-oriented code.",tl:[["Round 1 · OA","Interval scheduling and routing simulation."],["Round 2 · Tech + LP","Ownership stories, Next Greater Element."]],tip:"Prepare 5 STAR stories.",l:83,lk:0,sv:0},
-{id:5,a:"Team Nova",i:"SI",co:"Smart India Hack",loc:"National",role:"Grand Finale Winner",ty:"hackathon",out:"Selected",ctc:"₹1L Prize",r:3,tags:["AI/ML","Pitch"],txt:"A 36-hour sprint building an offline-first triage app and a crisp 4-minute jury demo.",tl:[["Round 1 · Idea PPT","Problem validation and architecture."],["Round 2 · 36h Build","Frontend, ML API and deck split cleanly."],["Round 3 · Pitch","Live demo first, slides second."]],tip:"A working demo beats 20 slides.",l:97,lk:0,sv:0},
-{id:6,a:"Ananya Sen",i:"I",co:"Infosys",loc:"Pune",role:"Digital Specialist Engineer",ty:"full-time",out:"Selected",ctc:"₹7.5 LPA",r:2,tags:["Java","DBMS"],txt:"Straightforward greedy and string problems plus core Java OOP in the technical round.",tl:[["Round 1 · Coding","3 questions, solving 2 cleanly got the call."],["Round 2 · Tech + HR","Normalization, collections, project walkthrough."]],tip:"Show brute force to optimal transitions.",l:51,lk:0,sv:0}];
+{id:1,co:"Google",i:"G",sector:"Tech",role:"FDE Intern",year:"2027",posted:"Posted Mar 2025",batch:"2026 batch",a:"Meera Nair",verified:true,vSource:"College email + Google interview invite",loc:"Bengaluru",ty:"internship",out:"Selected",ctc:"Rs 1.1L/mo",r:3,tags:["Graphs","APIs","Python"],
+ summary:"3-round process focused on debugging messy real-world pipelines and clear communication under ambiguity.",
+ tl:[["Round 1 · Screen (45 min)","Topological sort variant and debugging a REST timeout issue."],["Round 2 · Problem Solving (60 min)","Structuring noisy JSON logs into clean SLA metrics."],["Round 3 · Googliness (45 min)","Handling team conflict and shipping under tight deadlines."]],
+ qs:["Given dependency edges, return a valid build order or detect cycles.","How would you debug intermittent 504 errors on a partner API?","Tell me about a time you disagreed with a teammate and resolved it."],
+ tip:"Ask clarifying questions before coding — edge cases mattered more than speed.",l:154,lk:1,sv:1,
+ chat:[{id:101,by:"Karan M.",t:"1d ago",txt:"Did they expect full unit tests in Round 2?",rep:[]},{id:102,by:"Meera Nair (Author)",t:"22h ago",txt:"Not full suites, just 3-4 meaningful edge-case checks.",q:"Karan M.: Did they expect full unit tests in Round 2?",rep:[]}]},
+{id:2,co:"McKinsey & Co.",i:"M",sector:"Consulting",role:"Business Analyst Intern",year:"2026",posted:"Posted Feb 2025",batch:"2025 batch",a:"Riya Deshmukh",verified:true,vSource:"College email + offer letter",loc:"Mumbai",ty:"internship",out:"Selected",ctc:"Rs 90K/mo",r:3,tags:["Case Study","Guesstimate","PEI"],
+ summary:"Market-entry and profitability cases paired with structured Personal Experience Interviews.",
+ tl:[["Round 1 · Solve Game","Ecosystem building and Redrock Study data puzzles (70 min)."],["Round 2 · Case + PEI","Retail bank profitability dip + personal impact story."],["Round 3 · Partner Round","Quick EV charging guesstimate + leadership example."]],
+ qs:["A mid-size retail bank saw profits drop 18% YoY. Where do you look first?","Estimate the daily demand for EV charging points in Mumbai.","Describe a time you led without formal authority."],
+ tip:"Pause 30 seconds, state your framework clearly, and sanity-check every calculation aloud.",l:118,lk:0,sv:0,
+ chat:[{id:201,by:"Dev S.",t:"3d ago",txt:"How much time did you spend on Solve prep?",rep:[]}]},
+{id:3,co:"Goldman Sachs",i:"GS",sector:"Finance",role:"Summer Analyst (Engg)",year:"2026",posted:"Posted Jan 2025",batch:"2026 batch",a:"Siddharth Rao",verified:true,vSource:"College email + HackerRank invite",loc:"Bengaluru",ty:"internship",out:"Selected",ctc:"Rs 1.0L/mo",r:3,tags:["DSA","Probability","CS Core"],
+ summary:"Strong focus on math/probability alongside classic DSA and OS/DBMS fundamentals.",
+ tl:[["Round 1 · Aptitude + OA","2 coding problems + 15 probability and CS MCQs."],["Round 2 · Technical 1","Trapping Rain Water, hashmap internals, Bayes theorem puzzle."],["Round 3 · Technical 2","SQL window functions, deadlock prevention, project walkthrough."]],
+ qs:["Compute expected flips until two consecutive heads appear.","Difference between optimistic and pessimistic locking in databases.","Implement LRU Cache in O(1) time."],
+ tip:"Revise probability distributions and SQL indexing — finance teams ask both.",l:92,lk:0,sv:0,chat:[]},
+{id:4,co:"Hindustan Unilever",i:"HU",sector:"FMCG",role:"ULIP Management Trainee (Supply Chain)",year:"2026",posted:"Posted Feb 2025",batch:"2025 batch",a:"Aditi Joshi",verified:false,vSource:"",loc:"Mumbai",ty:"full-time",out:"Selected",ctc:"Rs 26 LPA",r:3,tags:["Operations","GD","Leadership"],
+ summary:"Simulation-based digital round followed by group discussion and director interview.",
+ tl:[["Round 1 · Digital Assessment","Video answers + supply-chain prioritization game."],["Round 2 · Group Discussion","Reducing plastic waste in tier-2 retail distribution."],["Round 3 · Panel Interview","Factory ops scenario and career motivation."]],
+ qs:["How would you cut last-mile spoilage for a seasonal product launch?","Tell us about a campus project that missed its target and what changed."],
+ tip:"Keep answers grounded in numbers, cost and rural/tier-2 execution reality.",l:64,lk:0,sv:0,chat:[]},
+{id:5,co:"Tata Motors",i:"TM",sector:"Core Engg",role:"Graduate Engineer Trainee",year:"2026",posted:"Posted Jan 2025",batch:"2025 batch",a:"Pranav Kulkarni",verified:true,vSource:"Institute ID + selection email",loc:"Pune",ty:"full-time",out:"Selected",ctc:"Rs 9.2 LPA",r:2,tags:["EV","Thermodynamics","CAD"],
+ summary:"Fundamentals-first core engineering round covering EV powertrains, materials and final-year project.",
+ tl:[["Round 1 · Technical Test","40 core mechanical/electrical MCQs + 20 aptitude."],["Round 2 · Technical + HR","Battery thermal management, gear ratios, relocation flexibility."]],
+ qs:["Compare NMC vs LFP battery chemistry for Indian weather conditions.","Walk through your finite element analysis choices in your capstone."],
+ tip:"Bring a one-page schematic of your final-year project — panels love clear drawings.",l:57,lk:0,sv:0,chat:[]},
+{id:6,co:"PhysicsWallah",i:"PW",sector:"EdTech",role:"Software Developer Intern",year:"2026",posted:"Posted Mar 2025",batch:"2026 batch",a:"XShare Verified",verified:true,vSource:"College email + offer letter",loc:"Noida",ty:"internship",out:"Selected",ctc:"Rs 35K/mo",r:3,tags:["DSA","React","SQL"],
+ summary:"Hands-on live coding on arrays and React state optimization plus rapid-fire DB indexing.",
+ tl:[["Round 1 · Online Test","2 medium LeetCode problems and 15 CS MCQs."],["Round 2 · Technical","React hooks, REST pagination, second-highest salary SQL."],["Round 3 · Manager","Project deep dive and ownership questions."]],
+ qs:["Optimize a slow React list rendering 5,000 comments.","Write SQL to fetch the second-highest salary per department."],
+ tip:"Know your own project architecture cold.",l:42,lk:0,sv:0,chat:[]},
+{id:7,co:"Amazon",i:"A",sector:"Tech",role:"SDE Intern (6M)",year:"2026",posted:"Posted Dec 2024",batch:"2026 batch",a:"Rohan Das",verified:false,vSource:"",loc:"Hyderabad",ty:"internship",out:"Final Round",ctc:"Rs 80K/mo",r:2,tags:["DP","OOP","LP"],
+ summary:"Leadership Principles paired with monotonic stack problems and clean OOP modeling.",
+ tl:[["Round 1 · OA","Interval scheduling and routing simulation."],["Round 2 · Tech + LP","Ownership stories and Next Greater Element."]],
+ qs:["Tell me about a time you took ownership beyond your scope.","Design a parking lot pricing engine using OOP principles."],
+ tip:"Prepare 5 STAR stories with measurable impact.",l:83,lk:0,sv:0,chat:[]}
+];
+const ALL_SECTORS=["All","Tech","Consulting","Finance","FMCG","Core Engg","EdTech"];
+
+/* Question of the day (B3) */
+const DQ={q:"A train 150m long passes a pole in 10 seconds. How long will it take to cross a 300m platform at the same speed?",opts:["20 seconds","25 seconds","30 seconds","35 seconds"],ans:2,pct:62,exp:"Speed = 150 / 10 = 15 m/s. To cross the platform completely, distance = 150 + 300 = 450m. Time = 450 / 15 = 30 seconds."};
+
+/* Community data */
 const PO=[{t:"DSA & Graph problems",v:492},{t:"Resume shortlisting",v:386},{t:"HR & speaking confidently",v:214},{t:"System Design basics",v:156}];let pv=null,pt=1248;
 const POST=[
-{id:1,a:"Utkarsh Pandey",i:"UP",b:"Final Yr",rm:"win",rl:"#WinFlex",mood:"Got Offer",t:"2m ago",m:"Just got my first SDE-1 offer after 4 months of daily grind. Drop your doubts below, no gatekeeping!",re:{"👍":[48,0],"🔥":[36,1],"💯":[22,0]},rp:[["Sneha R.","MASSIVE W! Which DSA playlist helped most?"],["Utkarsh Pandey","Striver A2Z + XShare round logs saved me."]]},
-{id:2,a:"Priya Sharma",i:"PS",b:"SDE @ Google",rm:"dsa",rl:"#DSA",mood:"Hot Take",t:"14m ago",m:"150 problems with deep revision beats grinding 600 blindly. What pattern finally made DP click for you?",re:{"👍":[91,0],"🔥":[64,0],"💡":[41,0]},rp:[["Karan M.","Drawing the recursion tree on paper changed everything."]]},
-{id:3,a:"Riya Gupta",i:"RG",b:"Pre-Final",rm:"resume",rl:"#ResumeRoast",mood:"Roast Me",t:"32m ago",m:"40 applications, 2 callbacks. Should I replace my weather app with a real full-stack project?",re:{"👍":[27,0],"💯":[19,0],"💡":[33,0]},rp:[["Dev Patel","Replace it. Add 1 deployed app with real users."]]},
-{id:4,a:"Arjun Mehta",i:"AM",b:"Mentor",rm:"hr",rl:"#HR",mood:"",t:"1h ago",m:"'Tell me about yourself': who you are, best project + impact, why this company. Under 60 seconds.",re:{"👍":[112,0],"🔥":[53,0],"💯":[47,0]},rp:[]},
-{id:5,a:"Neha Verma",i:"NV",b:"2027 Batch",rm:"aptitude",rl:"#Aptitude",mood:"Need Help",t:"2h ago",m:"Any shortcut sheet for Probability + Permutation asked in Infosys / TCS NQT?",re:{"👍":[18,0],"💡":[12,0]},rp:[["Siddharth","XShare Arcade Aptitude Sprint, 10 mins a day builds speed."]]}];
+{id:1,a:"Utkarsh Pandey",i:"UP",b:"Final Yr",rm:"win",rl:"#WinFlex",mood:"Got Offer",t:"2m ago",m:"Just got my first SDE-1 offer after 4 months of daily grind. Drop your doubts below, no gatekeeping!",re:{"Helpful":[48,0],"Insight":[22,0]},rp:[["Sneha R.","Congrats! Which DSA sheet helped most?"],["Utkarsh Pandey","Striver A2Z + XShare round logs saved me."]]},
+{id:2,a:"Priya Sharma",i:"PS",b:"SDE @ Google",rm:"dsa",rl:"#DSA",mood:"Hot Take",t:"14m ago",m:"150 problems with deep revision beats grinding 600 blindly. What pattern finally made DP click for you?",re:{"Helpful":[91,0],"Insight":[41,0]},rp:[["Karan M.","Drawing the recursion tree on paper changed everything."]]},
+{id:3,a:"Riya Gupta",i:"RG",b:"Pre-Final",rm:"resume",rl:"#ResumeRoast",mood:"Review",t:"32m ago",m:"40 applications, 2 callbacks. Should I replace my weather app with a real full-stack project?",re:{"Helpful":[27,0],"Insight":[33,0]},rp:[["Dev Patel","Replace it. Add 1 deployed app with real users."]]},
+{id:4,a:"Arjun Mehta",i:"AM",b:"Mentor",rm:"hr",rl:"#HR",mood:"",t:"1h ago",m:"'Tell me about yourself': who you are, best project + impact, why this company. Under 60 seconds.",re:{"Helpful":[112,0],"Insight":[47,0]},rp:[]},
+{id:5,a:"Neha Verma",i:"NV",b:"2027 Batch",rm:"aptitude",rl:"#Aptitude",mood:"Need Help",t:"2h ago",m:"Any shortcut sheet for Probability + Permutation asked in Infosys / TCS NQT?",re:{"Helpful":[18,0],"Insight":[12,0]},rp:[["Siddharth","XShare Arcade Aptitude Sprint, 10 mins a day builds speed."]]}];
+const BAD_WORDS=["spam","scam","crypto giveaway","free money","idiot","stupid","abuse","hate","xxx","betting"];
+const SPAM_LINK=/(bit\.ly|tinyurl|t\.me\/|whatsapp\.com\/chat|free-?cash|promo-?code)/i;
+
+/* Jobs data */
 const JOBS=[
-{id:1,co:"Google",ini:"G",bg:"#1a73e8",role:"Forward Deployed Engineer Intern",loc:"Bengaluru",mode:"Hybrid",ty:"internship",pay:"₹1.1L/mo",exp:"2027 Batch",match:94,tag:"Fast reply",tagCls:"fast",posted:"2h ago",apps:142,sv:1,ap:0,skills:["Python","APIs","SQL","DSA"],about:"Work alongside Google Cloud engineers to build and deploy real-world AI and data pipelines for enterprise teams in India.",perks:["Housing stipend","Free meals & commute","Pre-placement offer path"]},
-{id:2,co:"Swiggy",ini:"S",bg:"#fc6b16",role:"Backend Software Engineer (SDE-1)",loc:"Bengaluru",mode:"On-site",ty:"full-time",pay:"₹22–28 LPA",exp:"0–2 yrs",match:89,tag:"Closing soon",tagCls:"hot",posted:"5h ago",apps:218,sv:0,ap:0,skills:["Go","Redis","Distributed Systems"],about:"Design low-latency order dispatch and live tracking microservices powering millions of daily deliveries.",perks:["Health cover for family","Learning budget","Flexible hours"]},
-{id:3,co:"Amazon",ini:"A",bg:"#111827",role:"SDE Intern — 6 Months",loc:"Hyderabad",mode:"Hybrid",ty:"internship",pay:"₹80K/mo",exp:"2027 Batch",match:91,tag:"New",tagCls:"new",posted:"1d ago",apps:310,sv:0,ap:0,skills:["Java","OOP","DP","LP"],about:"Ship customer-facing backend features inside AWS or Prime Video teams with dedicated mentorship and bar-raiser review.",perks:["Relocation support","PPO conversion","Mentorship"]},
-{id:4,co:"Razorpay",ini:"R",bg:"#0c2451",role:"Frontend Engineer (React / TS)",loc:"Remote",mode:"Remote",ty:"full-time",pay:"₹16–22 LPA",exp:"0–1 yr",match:86,tag:"Fast reply",tagCls:"fast",posted:"1d ago",apps:95,sv:0,ap:0,skills:["React","TypeScript","Performance"],about:"Craft fast, accessible merchant dashboard and checkout experiences used by 10M+ businesses across India.",perks:["Remote-first","MacBook Pro","Stock options"]},
-{id:5,co:"Zomato",ini:"Z",bg:"#e23744",role:"Product Analytics Intern",loc:"Gurugram",mode:"On-site",ty:"internship",pay:"₹50K/mo",exp:"2026–27",match:82,tag:"New",tagCls:"new",posted:"2d ago",apps:124,sv:0,ap:0,skills:["SQL","Python","A/B Testing"],about:"Turn ordering funnel data into product experiments that improve conversion and restaurant discovery.",perks:["Dining credits","Mentorship","PPO track"]},
-{id:6,co:"Infosys",ini:"I",bg:"#007cc3",role:"Digital Specialist Engineer",loc:"Pune",mode:"Hybrid",ty:"full-time",pay:"₹7.5–9.5 LPA",exp:"Freshers",match:95,tag:"New",tagCls:"new",posted:"3d ago",apps:520,sv:0,ap:0,skills:["Java","DBMS","Spring Boot"],about:"Build cloud-native enterprise applications across fintech and retail verticals with structured onboarding.",perks:["Training academy","Hybrid work","Pan-India offices"]}];
+{id:1,co:"Google",ini:"G",bg:"#1a73e8",role:"Forward Deployed Engineer Intern",loc:"Bengaluru",mode:"Hybrid",ty:"internship",pay:"Rs 1.1L/mo",exp:"2027 Batch",match:94,tag:"Fast reply",tagCls:"fast",posted:"2h ago",apps:142,sv:1,ap:0,skills:["Python","APIs","SQL","DSA"],about:"Work alongside Google Cloud engineers to build and deploy real-world AI and data pipelines for enterprise teams in India.",perks:["Housing stipend","Meals & commute","PPO pathway"]},
+{id:2,co:"Swiggy",ini:"S",bg:"#fc6b16",role:"Backend Software Engineer (SDE-1)",loc:"Bengaluru",mode:"On-site",ty:"full-time",pay:"Rs 22–28 LPA",exp:"0–2 yrs",match:89,tag:"Closing soon",tagCls:"hot",posted:"5h ago",apps:218,sv:0,ap:0,skills:["Go","Redis","Distributed Systems"],about:"Design low-latency order dispatch and live tracking microservices powering millions of daily deliveries.",perks:["Family health cover","Learning budget","Flexible hours"]},
+{id:3,co:"Amazon",ini:"A",bg:"#111827",role:"SDE Intern — 6 Months",loc:"Hyderabad",mode:"Hybrid",ty:"internship",pay:"Rs 80K/mo",exp:"2027 Batch",match:91,tag:"New",tagCls:"new",posted:"1d ago",apps:310,sv:0,ap:0,skills:["Java","OOP","DP","LP"],about:"Ship customer-facing backend features inside AWS or Prime Video teams with dedicated mentorship.",perks:["Relocation support","PPO conversion","Mentorship"]},
+{id:4,co:"Razorpay",ini:"R",bg:"#0c2451",role:"Frontend Engineer (React / TS)",loc:"Remote",mode:"Remote",ty:"full-time",pay:"Rs 16–22 LPA",exp:"0–1 yr",match:86,tag:"Fast reply",tagCls:"fast",posted:"1d ago",apps:95,sv:0,ap:0,skills:["React","TypeScript","Performance"],about:"Craft fast, accessible merchant dashboard and checkout experiences used by 10M+ businesses.",perks:["Remote-first","MacBook Pro","Stock options"]},
+{id:5,co:"Zomato",ini:"Z",bg:"#e23744",role:"Product Analytics Intern",loc:"Gurugram",mode:"On-site",ty:"internship",pay:"Rs 50K/mo",exp:"2026–27",match:82,tag:"New",tagCls:"new",posted:"2d ago",apps:124,sv:0,ap:0,skills:["SQL","Python","A/B Testing"],about:"Turn ordering funnel data into product experiments that improve conversion and discovery.",perks:["Dining credits","Mentorship","PPO track"]},
+{id:6,co:"Infosys",ini:"I",bg:"#007cc3",role:"Digital Specialist Engineer",loc:"Pune",mode:"Hybrid",ty:"full-time",pay:"Rs 7.5–9.5 LPA",exp:"Freshers",match:95,tag:"New",tagCls:"new",posted:"3d ago",apps:520,sv:0,ap:0,skills:["Java","DBMS","Spring Boot"],about:"Build cloud-native enterprise applications across fintech and retail verticals.",perks:["Training academy","Hybrid work","Pan-India offices"]}];
 let jf="all",jq="",jCity="Bengaluru",jTool="loc";
 const HUBS={
-Bengaluru:{sub:"20K+ engineers & PMs are here.",hub:"Koramangala",hubSub:"4.2K+ engineers & PMs",tags:["Startups","Great coffee","Metro access"],nodes:[["Indiranagar","56%","34%"],["Whitefield","78%","27%"],["Koramangala","54%","62%"]],calls:[{id:1,name:"SIDDHANT",role:"Infra AI Engineer",av:"S",avBg:"#1e293b",co:"G",coBg:"#1a73e8",coFg:"#fff",pos:"left:14px;top:14px"},{id:3,name:"MYRA",role:"Backend Engineer",av:"M",avBg:"#7c2d12",co:"a",coBg:"#111",coFg:"#fff",pos:"right:10px;top:114px"},{id:2,name:"KARTIK",role:"Product Lead",av:"K",avBg:"#0f172a",co:"S",coBg:"#fc6b16",coFg:"#fff",pos:"left:48px;bottom:14px"}]},
+Bengaluru:{sub:"20K+ engineers & PMs are here.",hub:"Koramangala",hubSub:"4.2K+ engineers & PMs",tags:["Startups","Cafes","Metro"],nodes:[["Indiranagar","56%","34%"],["Whitefield","78%","27%"],["Koramangala","54%","62%"]],calls:[{id:1,name:"SIDDHANT",role:"Infra AI Engineer",av:"S",avBg:"#1e293b",co:"G",coBg:"#1a73e8",coFg:"#fff",pos:"left:14px;top:14px"},{id:3,name:"MYRA",role:"Backend Engineer",av:"M",avBg:"#7c2d12",co:"a",coBg:"#111",coFg:"#fff",pos:"right:10px;top:114px"},{id:2,name:"KARTIK",role:"Product Lead",av:"K",avBg:"#0f172a",co:"S",coBg:"#fc6b16",coFg:"#fff",pos:"left:48px;bottom:14px"}]},
 Hyderabad:{sub:"12K+ builders & SDEs hiring.",hub:"HITEC City",hubSub:"3.1K+ engineers & PMs",tags:["Product teams","Metro","Tech parks"],nodes:[["Gachibowli","34%","36%"],["Jubilee Hills","72%","30%"],["Madhapur","56%","64%"]],calls:[{id:3,name:"ARJUN",role:"SDE Intern (6M)",av:"A",avBg:"#111827",co:"a",coBg:"#111",coFg:"#fff",pos:"left:14px;top:16px"},{id:4,name:"DIVYA",role:"Frontend Engineer",av:"D",avBg:"#1e3a8a",co:"R",coBg:"#0c2451",coFg:"#fff",pos:"right:10px;top:120px"}]},
 Pune:{sub:"9K+ freshers & grads active.",hub:"Hinjewadi",hubSub:"2.4K+ engineers & PMs",tags:["IT hub","Cafes","Fast hiring"],nodes:[["Baner","36%","34%"],["Viman Nagar","74%","36%"],["Kothrud","48%","66%"]],calls:[{id:6,name:"ANANYA",role:"Digital Engineer",av:"A",avBg:"#007cc3",co:"I",coBg:"#007cc3",coFg:"#fff",pos:"left:14px;top:18px"},{id:4,name:"ROHIT",role:"React Developer",av:"R",avBg:"#334155",co:"R",coBg:"#0c2451",coFg:"#fff",pos:"right:10px;top:118px"}]},
 Gurugram:{sub:"14K+ startup roles open.",hub:"Cyber Hub",hubSub:"3.8K+ engineers & PMs",tags:["Consumer tech","Metro","PPOs"],nodes:[["Sector 44","34%","32%"],["Golf Course","70%","36%"],["DLF Phase 3","54%","64%"]],calls:[{id:5,name:"KABIR",role:"Analytics Intern",av:"K",avBg:"#e23744",co:"Z",coBg:"#e23744",coFg:"#fff",pos:"left:14px;top:16px"},{id:2,name:"MEERA",role:"SDE-1 Backend",av:"M",avBg:"#0f172a",co:"S",coBg:"#fc6b16",coFg:"#fff",pos:"right:10px;top:118px"}]}
 };
-const DET={arcade:["XShare Arcade","PLAY & EARN XP","Coding quizzes, aptitude sprints and flashcard battles with leaderboards.",[["Daily Quest","Solve 5 MCQs (+120 XP)"],["Streak","5 days"],["Global Rank","#42"]]],
-jobs:["Jobs & Internships","LIVE OPENINGS","Fresh internships and fresher roles, updated hourly.",[["Google FDE Intern","2027 · Bengaluru"],["Infosys DSE","₹7.5+ LPA"],["New today","37 roles"]]],
-resume:["Resume Builder","ATS 92 / 100","Single-page resumes with live ATS scoring and AI bullet tips.",[["Latest","SWE_Intern_v4.pdf"],["ATS Score","92 / 100"],["Templates","12 layouts"]]],
-hack:["Hackathons","BUILD & WIN","National and global hackathons, team finder and PPO chances.",[["Smart India Hack","Open"],["AI Buildathon","$10K pool"],["Team finder","120+ looking"]]],
+
+/* A6/A16/B1/B5 Hackathons & Case Comps data */
+const EVENTS=[
+{id:1,kind:"hackathon",title:"Smart India Hackathon 2026",org:"Ministry of Education",daysLeft:5,closed:false,level:"college",elig:"College (B.Tech / M.Tech / BCA) · Team of 4–6",prize:"Rs 1,00,000",team:"4–6 members",approach:""},
+{id:2,kind:"hackathon",title:"AI Buildathon India",org:"Cloud Builders",daysLeft:12,closed:false,level:"both",elig:"School (11th–12th) & College · Team of 2–4",prize:"$10,000 pool",team:"2–4 members",approach:""},
+{id:3,kind:"hackathon",title:"Junior Innovators Code Sprint",org:"IIT Bombay Techfest",daysLeft:8,closed:false,level:"school",elig:"School students (9th–12th) · Team of 1–3",prize:"Rs 50,000",team:"1–3 members",approach:""},
+{id:4,kind:"hackathon",title:"FinTech Hack 2025",org:"Razorpay x Devfolio",daysLeft:-6,closed:true,level:"college",elig:"College undergraduates · Team of 2–4",prize:"Rs 2,00,000",team:"2–4 members",approach:"Winning team built an automated GST reconciliation bot with live webhook demo."},
+{id:5,kind:"case",title:"HUL LIME Season 17",org:"Hindustan Unilever",daysLeft:6,closed:false,level:"college",elig:"College (UG & PG) · Team of 3",prize:"Rs 10,00,000 + PPI",team:"3 members",approach:""},
+{id:6,kind:"case",title:"National High School Business Case",org:"Young Founders Club",daysLeft:9,closed:false,level:"school",elig:"School students (10th–12th) · Team of 2–3",prize:"Rs 40,000",team:"2–3 members",approach:""},
+{id:7,kind:"case",title:"BCG Strategy Challenge",org:"Boston Consulting Group",daysLeft:-10,closed:true,level:"college",elig:"College 2nd–4th year · Team of 2–4",prize:"PPI + Mentorship",team:"2–4 members",approach:"Top finalists grounded their market sizing in primary surveys of 60 retail shopkeepers."}
+];
+let evTab="hackathon",evEligOnly=false;
+
+/* A13/A19/B8 Arcade Games & Leaderboards */
+const AR_GAMES=[
+{id:"dsa",name:"DSA Speedrun",desc:"5 complexity & pattern MCQs",rules:["Each round has 5 timed questions (20s each).","Right answer: +20 XP. Fast bonus: +10 XP.","Wrong answer: 0 XP, no negative marking."],q:{q:"Time complexity of binary search on a sorted array of size n?",opts:["O(n)","O(log n)","O(n log n)","O(1)"],ans:1}},
+{id:"apt",name:"Aptitude Blitz",desc:"Quantitative & probability sprint",rules:["Solve practical placement aptitude problems.","Answer correctly to build your daily streak.","Boards reset every Monday for fair play."],q:{q:"A fair coin is tossed twice. Probability of at least one head?",opts:["1/4","1/2","3/4","1"],ans:2}},
+{id:"sys",name:"System Design Quiz",desc:"Scaling, caching & DB concepts",rules:["Scenario-based architecture questions.","+25 XP per correct decision.","Best score counts on the weekly leaderboard."],q:{q:"Which cache eviction policy removes the least recently accessed item?",opts:["FIFO","LFU","LRU","Random"],ans:2}}
+];
+const AR_BOARDS={
+ overall:[["Ananya S.","IIT Bombay",1840],["Rohan K.","NIT Trichy",1760],["Meera N.","IIT Delhi",1690],["You ("+profile.name.split(" ")[0]+")",profile.college||profile.school,profile.xp,1]],
+ dsa:[["Rohan K.","NIT Trichy",920],["Ananya S.","IIT Bombay",880],["You ("+profile.name.split(" ")[0]+")",profile.college||profile.school,710,1]],
+ apt:[["Priya G.","BITS Pilani",640],["You ("+profile.name.split(" ")[0]+")",profile.college||profile.school,590,1],["Kabir D.","DTU",540]],
+ sys:[["Meera N.","IIT Delhi",780],["Dev P.","IIIT-H",730],["You ("+profile.name.split(" ")[0]+")",profile.college||profile.school,610,1]],
+ college:[["Ananya S.","IIT Bombay",1840],["You ("+profile.name.split(" ")[0]+")",profile.college||profile.school,profile.xp,1],["Aarav M.","IIT Bombay",1310]]
+};
+let lbTab="overall",lbOffline=false,lbUpdated="2m ago";
+
+/* Details fallback for remaining tiles */
+const DET={
+resume:["Resume Builder","ATS 92 / 100","Single-page resumes with live ATS scoring and bullet improvements.",[["Latest","SWE_Intern_v4.pdf"],["ATS Score","92 / 100"],["Templates","12 layouts"]]],
 proj:["Project Ideas","PORTFOLIO-READY","Full-stack, AI/ML and mobile blueprints with checklists.",[["Full-Stack","48"],["AI / GenAI","32"],["Mobile","21"]]],
-sch:["Scholarships","VERIFIED GRANTS","Tech scholarships and fellowships for students.",[["Generation Google","Soon"],["GitHub Campus","Active"],["Women in Tech","14 grants"]]],
-rew:["Rewards","DAILY BONUS","Earn coins for sharing stories, playing and helping peers.",[["Coins","640 XP"],["Daily bonus","+50 ready"],["Next badge","Mentor Tier 1"]]]};
-/* sheet */
+sch:["Scholarships","VERIFIED GRANTS","Tech scholarships and fellowships for school & college students.",[["Generation Google","Soon"],["GitHub Campus","Active"],["Women in Tech","14 grants"]]],
+rew:["Rewards","DAILY BONUS","Earn coins for sharing stories, answering Question of the days and inviting friends.",[["XP Balance",profile.xp+" XP"],["Daily bonus","+50 ready"],["Next badge","Mentor Tier 1"]]]};
+
+/* ===== Sheet & Utilities ===== */
 function sheet(t,h){$("#st").textContent=t;$("#sb").innerHTML=h;$("#bk").classList.add("on");$("#sh").classList.add("on")}
 function close(){$("#bk").classList.remove("on");$("#sh").classList.remove("on")}$("#bk").onclick=$("#sx").onclick=close;
-function detail(k){if(k==="jobs")return go("jobs");const d=DET[k];sheet(d[0],`<div class="hr"><small>${d[1]}</small><b>${d[0]}</b><p>${d[2]}</p></div>${d[3].map(r=>`<div class="row"><span>${r[0]}</span><b>${r[1]}</b></div>`).join("")}<button class="btn bp" style="margin-top:8px" onclick="toast('${d[0]} coming next')">Open ${d[0]} →</button>`)}
-$("#bn").onclick=()=>{$("#nb").style.display="none";sheet("Notifications",[["Arcade Daily Challenge live","Beat your DSA Speedrun for +120 XP.","2m"],["Resume ATS improved","84 → 92 after adding metrics.","18m"],["Google FDE Intern, 2027","Applications open, 3 verified guides added.","1h"],["Top 50 on the leaderboard","Rank #42 globally. Keep your streak!","2h"]].map(n=>`<div class="row" style="display:block;border-left:3px solid var(--b)"><b>${n[0]}</b><div style="color:var(--m);font-size:12px;margin-top:2px">${n[1]} · ${n[2]} ago</div></div>`).join(""))};
-$("#bp").onclick=()=>sheet("My Profile",`<div class="hr"><small>LEVEL 7</small><b>XShare Student</b><p>1,420 XP · 5-day streak</p></div><div class="row"><span>Saved Experiences</span><b>${EX.filter(e=>e.sv).length}</b></div><div class="row"><span>Resume ATS Score</span><b>92 / 100</b></div><div class="row"><span>Arcade Rank</span><b>#42</b></div><button class="btn bp" style="margin-top:8px" onclick="close();scr('splash')">Replay launch intro</button>`);
-/* nav */
-const NAV=[["home","Home","M3 11l9-8 9 8v10H3z"],["exp","Experience","M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 7m-4 0a4 4 0 1 0 8 0 4 4 0 1 0-8 0M22 21v-2a4 4 0 0 0-3-3.9"],["comm","Community","M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"],["jobs","Jobs","M2 7h20v14H2zM16 7V3H8v4"],["arcade","Arcade","M2 6h20v12H2zM6 12h4M8 10v4"]];
+function detail(k){
+ if(k==="jobs")return go("jobs");
+ if(k==="hack")return go("events");
+ if(k==="arcade")return go("arcade");
+ const d=DET[k];
+ sheet(d[0],`<div class="hr"><small>${d[1]}</small><b>${d[0]}</b><p>${d[2]}</p></div>${d[3].map(r=>`<div class="row"><span>${r[0]}</span><b>${r[1]}</b></div>`).join("")}<button class="btn bp" style="margin-top:8px" onclick="toast('${d[0]} opened')">Open ${d[0]} →</button>`);
+}
+function trackApp(id,kind,title,org,deadline){
+ if(apps.some(a=>a.id===id))return toast("Already in My Applications");
+ apps.unshift({id,kind,title,org,deadline,status:"Applied"});
+ LS.set("xs_apps",apps);
+ toast("Added to My Applications");
+}
+function openTracker(){
+ sheet("My Applications",apps.length?apps.map((a,i)=>`<div class="row" style="display:block"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><b>${a.title}</b><select class="tr-sel" data-tri="${i}"><option ${a.status==="Applied"?"selected":""}>Applied</option><option ${a.status==="Shortlisted"?"selected":""}>Shortlisted</option><option ${a.status==="Interview"?"selected":""}>Interview</option><option ${a.status==="Result"?"selected":""}>Result</option></select></div><div style="font-size:12px;color:var(--m);margin-top:4px">${a.kind} &middot; ${a.org} &middot; Deadline: ${a.deadline}</div></div>`).join(""):`<div class="row" style="display:block;text-align:center"><b>No tracked applications yet</b><div style="font-size:12px;color:var(--m);margin-top:3px">Add any job or hackathon in one tap.</div></div>`);
+ $$("[data-tri]").forEach(s=>s.onchange=()=>{apps[+s.dataset.tri].status=s.value;LS.set("xs_apps",apps);toast("Status updated to "+s.value)});
+}
+
+/* A8: Global Search Sheet with Company / Sector / Year filters + suggestions */
+function openSearch(){
+ let sq="",sSec="All",sYr="All";
+ function render(){
+  const q=sq.trim().toLowerCase();
+  const res=EX.filter(e=>(sSec==="All"||e.sector===sSec)&&(sYr==="All"||e.year===sYr)&&(!q||(e.co+" "+e.role+" "+e.sector+" "+e.tags.join(" ")).toLowerCase().includes(q)));
+  $("#srOut").innerHTML=`<div class="af-bar"><span><b>${res.length}</b> results</span>${(sSec!=="All"||sYr!=="All"||q)?`<button class="af-clear" id="srClr">Clear all</button>`:""}</div>`+
+   (res.length?res.map(e=>`<button class="row" style="width:100%;text-align:left;align-items:center" data-srx="${e.id}"><span><b>${e.co}</b><div style="font-size:11.5px;color:var(--m)">${e.role} &middot; ${e.sector} &middot; ${e.year}</div></span><span style="color:var(--b);font-weight:600;font-size:12px">Read →</span></button>`).join(""):
+   `<div class="row" style="display:block;text-align:center"><b>No matching experiences</b><div style="font-size:12px;color:var(--m);margin:4px 0 8px">Try one of these popular companies:</div><div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:center">${["Google","McKinsey & Co.","Goldman Sachs","Tata Motors"].map(c=>`<button class="af-chip" data-sug="${c}">${c}</button>`).join("")}</div></div>`);
+  if($("#srClr"))$("#srClr").onclick=()=>{sq="";sSec="All";sYr="All";$("#gsq").value="";render()};
+  $$("[data-srx]").forEach(b=>b.onclick=()=>{close();read(+b.dataset.srx)});
+  $$("[data-sug]").forEach(b=>b.onclick=()=>{sq=b.dataset.sug;$("#gsq").value=sq;render()});
+ }
+ sheet("Search XShare",`<div class="sr"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="gsq" placeholder="Search company, role, sector…"></div>
+ <div class="fl-wrap"><div class="fl" id="gsSec">${ALL_SECTORS.map(s=>`<button data-s="${s}" class="${s==="All"?"on":""}">${s}</button>`).join("")}</div></div>
+ <div class="fl-wrap"><div class="fl" id="gsYr">${["All","2027","2026"].map(y=>`<button data-y="${y}" class="${y==="All"?"on":""}">${y}</button>`).join("")}</div></div>
+ <div id="srOut"></div>`);
+ $("#gsq").oninput=e=>{sq=e.target.value;render()};
+ $$("#gsSec button").forEach(b=>b.onclick=()=>{sSec=b.dataset.s;$$("#gsSec button").forEach(x=>x.classList.toggle("on",x===b));render()});
+ $$("#gsYr button").forEach(b=>b.onclick=()=>{sYr=b.dataset.y;$$("#gsYr button").forEach(x=>x.classList.toggle("on",x===b));render()});
+ render();
+}
+if($("#bsr"))$("#bsr").onclick=openSearch;
+
+/* B10: Weekly Digest inside Notifications */
+function openDigest(){
+ const fol=profile.followed||[];
+ const items=EX.filter(e=>fol.includes(e.co));
+ const closing=EVENTS.filter(e=>!e.closed&&e.daysLeft<=7);
+ sheet("Weekly Digest",`<div class="hr"><small>Weekly digest</small><b>Your Week on XShare</b><p>New experiences from followed companies and events closing soon.</p></div>
+ <b style="font-size:12px">Followed Companies (${fol.length})</b>
+ <div style="margin:6px 0 12px">${items.length?items.map(e=>`<button class="row" style="width:100%;text-align:left" onclick="read(${e.id})"><span><b>${e.co}</b><div style="font-size:11.5px;color:var(--m)">${e.role} &middot; ${e.posted}</div></span><span style="color:var(--b);font-weight:700">Open →</span></button>`).join(""):`<div class="row">Follow a company to receive updates here.</div>`}</div>
+ <b style="font-size:12px">Closing This Week</b>
+ <div style="margin:6px 0 12px">${closing.map(e=>`<button class="row" style="width:100%;text-align:left" onclick="close();go('events')"><span><b>${e.title}</b><div style="font-size:11.5px;color:#b91c1c">Closes in ${e.daysLeft} days</div></span><span>View →</span></button>`).join("")}</div>
+ <button class="btn bp" onclick="toast('Digest notifications enabled for Sundays 9 AM')">Get this digest every Sunday</button>`);
+}
+$("#bn").onclick=()=>{$("#nb").style.display="none";sheet("Notifications",`<button class="row" style="width:100%;text-align:left;background:var(--bs);border-color:var(--bl);margin-bottom:10px" onclick="openDigest()"><span><b>Weekly Digest ready</b><div style="font-size:11.5px;color:var(--m)">New stories for ${profile.followed.length} followed companies &amp; urgent deadlines.</div></span><b style="color:var(--b)">View →</b></button>`+[["Arcade Weekly Reset","New Monday leaderboard is live!","2m"],["Resume ATS improved","84 → 92 after adding metrics.","18m"],["Google FDE Intern, 2027","Applications open, verified guide added.","1h"],["Smart India Hackathon","Closes in 5 days — find teammates now.","2h"]].map(n=>`<div class="row" style="display:block;border-left:3px solid var(--b)"><b>${n[0]}</b><div style="color:var(--m);font-size:12px;margin-top:2px">${n[1]} &middot; ${n[2]} ago</div></div>`).join(""))};
+
+/* A12 + B4 + B9: Profile (School or College) + Invite + Tracker + Replay Intro */
+function openProfile(){
+ const isSch=profile.eduType==="school";
+ sheet("My Profile",`<div class="hr"><small>${isSch?"SCHOOL STUDENT":"COLLEGE STUDENT"} &middot; LEVEL 7</small><b>${profile.name}</b><p>${profile.xp} XP &middot; ${profile.streak}-day streak &middot; ${isSch?profile.std+" ("+profile.stream+")":profile.college+" ("+profile.year+")"}</p></div>
+ <div class="ev-seg" id="eduSeg"><button type="button" data-e="college" class="${!isSch?"on":""}">College</button><button type="button" data-e="school" class="${isSch?"on":""}">School (9th–12th)</button></div>
+ <input class="fi" id="pfName" placeholder="Full name" value="${profile.name}">
+ ${isSch?`<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><select class="fi" id="pfStd">${["9th","10th","11th","12th"].map(c=>`<option ${profile.std===c?"selected":""}>${c}</option>`).join("")}</select><select class="fi" id="pfStream">${["PCM","PCB","Commerce","Humanities","General"].map(s=>`<option ${profile.stream===s?"selected":""}>${s}</option>`).join("")}</select></div><input class="fi" id="pfSchool" placeholder="School name" value="${profile.school}">`:`<input class="fi" id="pfCollege" placeholder="College name" value="${profile.college}"><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><select class="fi" id="pfYear">${["1st Year","2nd Year","3rd Year","4th Year","Graduate"].map(y=>`<option ${profile.year===y?"selected":""}>${y}</option>`).join("")}</select><select class="fi" id="pfSec">${ALL_SECTORS.slice(1).map(s=>`<option ${profile.sector===s?"selected":""}>${s}</option>`).join("")}</select></div>`}
+ <button class="btn bp" id="pfSave" style="height:44px;margin-bottom:10px">Save Profile</button>
+ <div class="row" onclick="openTracker()" style="cursor:pointer"><span><b>My Applications Tracker</b></span><b style="color:var(--b)">${apps.length} tracked →</b></div>
+ <div class="row" onclick="openDigest()" style="cursor:pointer"><span><b>Weekly Digest</b></span><b style="color:var(--b)">Open →</b></div>
+ <div class="row" style="display:block;background:var(--bs);border-color:var(--bl)"><b>Invite friends</b><div style="font-size:11.5px;color:var(--m);margin:3px 0 7px">Both of you earn an Arcade badge when a friend joins.</div><div style="display:flex;gap:6px"><input class="fi" style="margin:0;flex:1;font-size:11.5px" readonly value="${profile.inviteCode}"><button class="ev-btn" id="cpInv">Copy</button></div></div>
+ <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px">
+  <button class="btn bs" style="height:42px;margin:0;font-size:12.5px" onclick="close();openIntro()">Replay Intro</button>
+  <button class="btn bs" style="height:42px;margin:0;font-size:12.5px" onclick="close();scr('launcher')">Home Screen</button>
+ </div>`);
+ $$("#eduSeg button").forEach(b=>b.onclick=()=>{profile.eduType=b.dataset.e;LS.set("xs_profile",profile);openProfile()});
+ $("#pfSave").onclick=()=>{
+  profile.name=$("#pfName").value.trim()||profile.name;
+  if(profile.eduType==="school"){profile.std=$("#pfStd").value;profile.stream=$("#pfStream").value;profile.school=$("#pfSchool").value.trim()||"My School";}
+  else{profile.college=$("#pfCollege").value.trim()||"My College";profile.year=$("#pfYear").value;profile.sector=$("#pfSec").value;}
+  LS.set("xs_profile",profile);toast("Profile saved!");openProfile();if(cur==="home")home();
+ };
+ $("#cpInv").onclick=()=>{try{navigator.clipboard.writeText("https://"+profile.inviteCode)}catch{}toast("Invite link copied! +10 XP")};
+}
+$("#bp").onclick=openProfile;
+
+/* Bottom Navigation (5 tabs) */
+const NAV=[["home","Home","M3 11l9-8 9 8v10H3z"],["exp","Experience","M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 7m-4 0a4 4 0 1 0 8 0 4 4 0 1 0-8 0M22 21v-2a4 4 0 0 0-3-3.9"],["comm","Community","M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"],["jobs","Jobs","M2 7h20v14H2zM16 7V3H8v4"],["events","Events","M16 18l6-6-6-6M8 6l-6 6 6 6"]];
 $("#nav").innerHTML=NAV.map(n=>`<button data-n="${n[0]}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="${n[2]}"/></svg>${n[1]}</button>`).join("");
-$$("#nav button").forEach(b=>b.onclick=()=>{const n=b.dataset.n;if(n==="arcade")detail(n);else go(n)});
-let cur="home";function go(v){cur=v;close();$$("#nav button").forEach(b=>b.classList.toggle("on",b.dataset.n===v));$("#fab").style.display=v==="exp"?"block":"none";const e=$("#view");e.scrollTop=0;({home,exp,comm,jobs})[v]();}
-/* home */
-function home(){$("#view").innerHTML=`<div class="v">
-<section class="hero"><div class="pill"><i></i>Real experiences • Real careers</div><h1 class="t">Learn From<br><em>Verified</em> Experiences</h1><p>The all-in-one platform for real interview experiences, jobs, hackathons, scholarships and community-driven prep.</p><button class="btn bp" onclick="go('exp')">Explore Experiences</button><button class="btn bs" id="hp">My Profile</button></section>
+$$("#nav button").forEach(b=>b.onclick=()=>go(b.dataset.n));
+let cur="home";
+function go(v){cur=v;close();$$("#nav button").forEach(b=>b.classList.toggle("on",b.dataset.n===v));$("#fab").style.display=v==="exp"?"block":"none";const e=$("#view");e.scrollTop=0;({home,exp,comm,jobs,events,arcade})[v]();}
+
+/* ===== HOME (A7 Recommended for you + B3 Question of the day + Vibrant 8-card Grid kept intact) ===== */
+function home(){
+const recs=EX.filter(e=>profile.eduType==="school"?true:e.sector===profile.sector||e.verified).slice(0,4);
+const isRight=dqAns===DQ.ans;
+$("#view").innerHTML=`<div class="v">
+<section class="hero"><div class="pill"><i></i>Real experiences &middot; Real careers</div><h1 class="t">Learn From<br><em>Verified</em> Experiences</h1><p>Real interview experiences, jobs, hackathons, case comps and daily prep — for both school and college students.</p><button class="btn bp" onclick="go('exp')">Explore Experiences</button><button class="btn bs" id="hp">My Profile</button></section>
+
+<!-- B3: Question of the day -->
+<section class="dq-card" aria-label="Daily question">
+ <div class="dq-top"><span class="dq-tag">Question of the day</span><span class="dq-streak">${profile.streak}-day streak &middot; +25 XP</span></div>
+ <div class="dq-q">${DQ.q}</div>
+ ${DQ.opts.map((o,i)=>{let cls="";if(dqAns!==null){if(i===DQ.ans)cls="right";else if(i===dqAns)cls="wrong"}return `<button class="dq-opt ${cls}" data-dq="${i}"><span>${o}</span><span>${dqAns!==null&&i===DQ.ans?DQ.pct+"% got this":""}</span></button>`}).join("")}
+ ${dqAns!==null?`<div class="dq-exp"><b>${isRight?"Correct! +25 XP":"Nice try!"}</b> ${DQ.exp}</div>`:""}
+</section>
+
+<!-- A7: Recommended for you -->
+<section class="sec"><div class="kk"><span>Recommended for ${profile.eduType==="school"?profile.std:profile.sector}</span><button style="color:var(--b);font-weight:700" onclick="openProfile()">Change</button></div>
+<div class="rec-row">${recs.map(e=>`<button class="rec-card" onclick="read(${e.id})"><small>${e.sector} &middot; ${e.year}</small><b>${e.co}</b><span>${e.role}</span></button>`).join("")}</div></section>
+
 <section class="sec"><div class="kk"><span>Featured</span><span id="cc">1 / 3</span></div><div class="trk" id="trk">
-<button class="fc" onclick="detail('jobs')"><div><b>Google<br>Forward Deployed Engineer Intern</b></div><small><span class="tg">2027</span>Bengaluru, India</small></button>
-<button class="fc" onclick="detail('jobs')"><div><b>Infosys Digital Engineer</b></div><small><span class="tg">₹7.5+ LPA</span>Pan India · Freshers</small></button>
-<button class="fc" onclick="go('exp')"><div><b>How 50+ students cracked top product offers</b></div><small><span class="tg">NEW</span>Verified prep notes</small></button></div></section>
+<button class="fc" onclick="go('jobs')"><div><b>Google<br>Forward Deployed Engineer Intern</b></div><small><span class="tg">2027</span>Bengaluru, India</small></button>
+<button class="fc" onclick="go('events')"><div><b>Smart India Hackathon &amp; HUL LIME</b></div><small><span class="tg">OPEN</span>Closes in 5 days</small></button>
+<button class="fc" onclick="go('exp')"><div><b>McKinsey, Goldman &amp; Tata prep packs</b></div><small><span class="tg">NEW</span>All sectors added</small></button></div></section>
+
 <section class="why"><div class="pill">Why XShare</div><h2 class="t" style="margin-bottom:12px">Where Experiences<br>Turn Into <em>Opportunities</em></h2><p>Structured experiences, smart tools and real opportunities that launch your career.</p><div class="stats"><div><b>12<i>K+</i></b><small>Experiences</small></div><div><b>480<i>+</i></b><small>Companies</small></div><div><b>98<i>%</i></b><small>Verified</small></div></div></section>
+
 <div class="grid">
-<button class="tile t-arcade" onclick="detail('arcade')">
-  <span class="tp">3 NEW</span>
+<button class="tile t-arcade" onclick="go('arcade')">
+  <span class="tp">LIVE</span>
   <svg class="t-art" viewBox="0 0 180 164" fill="none">
     <path d="M58 26h14v9h9v-9h14v22H82v11H71V48H58V26z" fill="#fff" opacity=".28"/>
     <rect x="108" y="20" width="54" height="32" rx="16" fill="#2d2d30" stroke="#52525b" stroke-width="1.5"/>
@@ -505,7 +962,7 @@ function home(){$("#view").innerHTML=`<div class="v">
   </svg>
   <div><b>Resume<br>Builder</b></div>
 </button>
-<button class="tile t-hack" onclick="detail('hack')">
+<button class="tile t-hack" onclick="go('events')">
   <svg class="t-art" viewBox="0 0 180 164" fill="none">
     <rect x="72" y="44" width="84" height="58" rx="10" fill="#1e293b"/>
     <circle cx="85" cy="55" r="3.2" fill="#f87171"/><circle cx="95" cy="55" r="3.2" fill="#facc15"/><circle cx="105" cy="55" r="3.2" fill="#4ade80"/>
@@ -515,7 +972,7 @@ function home(){$("#view").innerHTML=`<div class="v">
     <path d="M114 52h62l-5 7h-52l-5-7z" fill="#cbd5e1"/>
     <text x="124" y="142" fill="#fff" opacity=".36" font-family="monospace" font-size="26" font-weight="800">{}</text>
   </svg>
-  <div><b>Hackathons</b></div>
+  <div><b>Hackathons &amp;<br>Case Comps</b></div>
 </button>
 <button class="tile t-proj" onclick="detail('proj')">
   <svg class="t-art" viewBox="0 0 180 164" fill="none">
@@ -541,56 +998,172 @@ function home(){$("#view").innerHTML=`<div class="v">
   </svg>
   <div><b>Scholarships</b></div>
 </button>
-<button class="tile wide" onclick="detail('rew')"><div><b style="font-size:20px">Rewards</b><small>Earn XP, badges &amp; career perks</small></div><span class="go">Claim bonus →</span></button></div>
-<div class="cta"><small style="letter-spacing:.16em;font-size:10px;color:#9db8f0">LAUNCH YOUR CAREER</small><h3>Ready to turn prep into offers?</h3><p>Explore verified interviews, boost your resume score and compete in weekly Arcade challenges.</p><button class="btn bp" onclick="go('exp')">Get started free →</button></div>
+<button class="tile wide" onclick="openTracker()"><div><b style="font-size:19px">My Applications</b><small>${apps.length} tracked jobs &amp; hackathons</small></div><span class="go">Track →</span></button></div>
+
+<div class="cta"><small style="letter-spacing:.16em;font-size:10px;color:#9db8f0">XShare</small><h3>Ready to turn prep into offers?</h3><p>Explore verified interviews across every sector, track applications and climb weekly leaderboards.</p><button class="btn bp" onclick="go('exp')">Browse experiences</button></div>
 <footer><b>XShare</b>Empowering students through verified interview intelligence and community insights.<br><span class="india">Made in India · Built for India · Jai Hind</span><br>© 2026 XShare. All rights reserved.</footer></div>`;
-$("#hp").onclick=()=>$("#bp").click();
+$("#hp").onclick=openProfile;
+$$("[data-dq]").forEach(b=>b.onclick=()=>{if(dqAns!==null)return;dqAns=+b.dataset.dq;LS.set("xs_dq_ans",dqAns);if(dqAns===DQ.ans){profile.xp+=25;profile.streak+=1;LS.set("xs_profile",profile);toast("Correct! +25 XP")}else toast("Check the explanation below");home()});
 const tr=$("#trk");tr.onscroll=()=>{$("#cc").textContent=(Math.min(2,Math.round(tr.scrollLeft/(tr.children[0].offsetWidth+12)))+1)+" / 3"}}
-/* experiences */
-let ef="all",eq="";
-function exp(){$("#view").innerHTML=`<div class="pg v"><h1>Experiences</h1><p>Real interview journeys from the community</p>
-<div class="bn"><div><b>Just finished an interview?</b><small>Help students & earn +150 XP</small></div><button onclick="share()">+ Share Story</button></div>
-<div class="sr">🔍<input id="eq" placeholder="Search roles, companies, skills…" value="${eq}"></div>
-<div class="fl" id="ef">${[["all","All"],["internship","Internship"],["full-time","Full-Time"],["hackathon","Hackathon"],["sel","✓ Selected"]].map(f=>`<button data-f="${f[0]}" class="${ef===f[0]?"on":""}">${f[1]}</button>`).join("")}</div><div id="el"></div></div>`;
-$("#eq").oninput=e=>{eq=e.target.value;list()};$$("#ef button").forEach(b=>b.onclick=()=>{ef=b.dataset.f;$$("#ef button").forEach(x=>x.classList.toggle("on",x===b));list()});list()}
-function list(){const q=eq.toLowerCase();const a=EX.filter(e=>(ef==="all"||(ef==="sel"?e.out==="Selected":e.ty===ef))&&(!q||(e.role+e.co+e.loc+e.tags.join(" ")+e.txt).toLowerCase().includes(q)));
-$("#el").innerHTML=a.length?a.map((e,i)=>`<article class="cd ${e.nw?"new":""}" style="animation-delay:${i*55}ms" data-id="${e.id}"><div class="ch"><div class="au"><div class="av" style="background:${grads[e.id%4]}">${e.i}</div><div><b>${e.a}</b><small>${e.co} • ${e.loc}</small></div></div><span class="bd">${e.ty.toUpperCase()}</span></div><h4>${e.role}</h4><p>${e.txt}</p><div class="tags"><span class="c">${e.ctc}</span><span>${e.r} Rounds</span><span>${e.out==="Selected"?"✓ ":"● "}${e.out}</span>${e.tags.slice(0,2).map(t=>`<span>${t}</span>`).join("")}</div><div class="ft"><div><button class="sm ${e.lk?"on":""}" data-l="${e.id}">Helpful ${e.l}</button><button class="sm ${e.sv?"on":""}" data-s="${e.id}">${e.sv?"Saved":"Save"}</button></div><span class="rd">read story ↗</span></div></article>`).join(""):`<div class="cd" style="text-align:center"><b>No experiences match</b><p style="margin:4px 0 0">Clear filters or share your own story.</p></div>`;
-$$("#el [data-l]").forEach(b=>b.onclick=ev=>{ev.stopPropagation();const e=EX.find(x=>x.id==b.dataset.l);e.lk=!e.lk;e.l+=e.lk?1:-1;list()});
-$$("#el [data-s]").forEach(b=>b.onclick=ev=>{ev.stopPropagation();const e=EX.find(x=>x.id==b.dataset.s);e.sv=!e.sv;toast(e.sv?"Saved to bookmarks":"Removed");list()});
-$$("#el .cd[data-id]").forEach(c=>c.onclick=()=>read(+c.dataset.id))}
-function read(id){const e=EX.find(x=>x.id===id);sheet(e.co,`<div class="hr"><small>${e.ty.toUpperCase()} • ${e.out.toUpperCase()}</small><b>${e.role}</b><p>${e.co} • ${e.loc} • ${e.ctc}</p></div><p style="font-size:13px;line-height:1.55;color:#3a4258">${e.txt}</p><b style="font-size:12px">Interview Round Timeline</b><div class="tl">${e.tl.map(t=>`<div><b>${t[0]}</b>${t[1]}</div>`).join("")}</div><div class="row" style="background:var(--bs);display:block"><b>Key takeaway:</b> ${e.tip}</div>`)}
-function share(){let ty="internship",ou="Selected";sheet("Share Experience",`<input class="fi" id="sc" placeholder="Company *"><input class="fi" id="sr" placeholder="Role *"><input class="fi" id="sp" placeholder="Stipend / CTC (e.g. ₹45K/mo)"><div class="fl" id="sty"><button class="on" data-v="internship">Internship</button><button data-v="full-time">Full-Time</button><button data-v="hackathon">Hackathon</button></div><div class="fl" id="sou"><button class="on" data-v="Selected">Selected</button><button data-v="Final Round">Final Round</button></div><textarea class="fi" id="ss" rows="4" placeholder="Your journey and key questions *"></textarea><button class="btn bp" id="sg">Publish & claim +150 XP →</button>`);
-const pick=(id,f)=>$$(id+" button").forEach(b=>b.onclick=()=>{$$(id+" button").forEach(x=>x.classList.toggle("on",x===b));f(b.dataset.v)});pick("#sty",v=>ty=v);pick("#sou",v=>ou=v);
-$("#sg").onclick=()=>{const c=$("#sc").value.trim(),r=$("#sr").value.trim(),s=$("#ss").value.trim();if(!c||!r||!s)return toast("Fill company, role & story");EX.unshift({id:Date.now(),a:"You",i:c.slice(0,2).toUpperCase(),co:c,loc:"India",role:r,ty,out:ou,ctc:$("#sp").value.trim()||"Shared soon",r:3,tags:["Verified"],txt:s,tl:[["Your story",s]],tip:"Published by you. +150 XP!",l:1,lk:1,sv:0,nw:1});ef="all";eq="";close();exp();toast("Published! +150 XP")}}
+
+/* ===== EXPERIENCES (A2, A3, A9, A10, A14, A15, A17, A18, A20, B6, B7, B9) ===== */
+let ef="all",eSec="All",eq="";
+function exp(){$("#view").innerHTML=`<div class="pg v"><h1>Experiences</h1><p>Company-first verified journeys across every sector</p>
+<div class="bn"><div><b>Just finished an interview?</b><small>Share rounds &amp; earn +150 XP</small></div><button onclick="share()">+ Share Story</button></div>
+<div class="sr"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="eq" placeholder="Search company, role, sector, skill…" value="${eq}"></div>
+<div class="fl-wrap"><div class="fl" id="esec">${ALL_SECTORS.map(s=>`<button data-s="${s}" class="${eSec===s?"on":""}">${s}</button>`).join("")}</div></div>
+<div class="fl-wrap"><div class="fl" id="ef">${[["all","All"],["internship","Internship"],["full-time","Full-Time"]].map(f=>`<button data-f="${f[0]}" class="${ef===f[0]?"on":""}">${f[1]}</button>`).join("")}</div></div>
+<div id="eActive"></div>
+<div id="el"></div>
+<button class="btn bs" style="height:44px;margin-top:6px" onclick="reqCompany()">Request a company not listed</button></div>`;
+$("#eq").oninput=e=>{eq=e.target.value;list()};
+$$("#esec button").forEach(b=>b.onclick=()=>{eSec=b.dataset.s;$$("#esec button").forEach(x=>x.classList.toggle("on",x===b));list()});
+$$("#ef button").forEach(b=>b.onclick=()=>{ef=b.dataset.f;$$("#ef button").forEach(x=>x.classList.toggle("on",x===b));list()});
+list()}
+function list(){
+ const q=eq.toLowerCase();
+ const a=EX.filter(e=>
+  (eSec==="All"||e.sector===eSec)&&
+  (ef==="all"||(ef==="verified"?e.verified:e.ty===ef))&&
+  (!q||(e.co+" "+e.role+" "+e.sector+" "+e.loc+" "+e.tags.join(" ")+" "+e.summary).toLowerCase().includes(q))
+ );
+ const chips=[];if(eSec!=="All")chips.push(eSec);if(ef!=="all")chips.push(ef);if(q)chips.push('"'+eq+'"');
+ $("#eActive").innerHTML=`<div class="af-bar"><div class="af-chips"><span><b>${a.length}</b> ${a.length===1?"story":"stories"}</span>${chips.map(c=>`<span class="af-chip">${c}</span>`).join("")}</div>${chips.length?`<button class="af-clear" id="eClr">Clear all</button>`:""}</div>`;
+ if($("#eClr"))$("#eClr").onclick=()=>{eSec="All";ef="all";eq="";exp()};
+ $("#el").innerHTML=a.length?a.map((e,i)=>`<article class="cd ${e.nw?"new":""}" style="animation-delay:${i*45}ms" data-id="${e.id}">
+  <div class="ch">
+   <div class="au">
+    <div class="co-logo-sq" style="background:${CO_BG[e.co]||"#1e293b"}">${e.i}</div>
+    <div>
+     <div class="exp-co-h">${e.co} <span class="sec-pill">${e.sector}</span></div>
+     <div class="exp-role-sub">${e.role} &middot; ${e.year} &middot; ${e.loc}</div>
+    </div>
+   </div>
+  </div>
+  <p>${e.summary}</p>
+  <div class="tags"><span class="c">${e.ctc}</span><span>${e.r} Rounds</span><span>${e.out}</span>${e.tags.slice(0,2).map(t=>`<span>${t}</span>`).join("")}</div>
+  <div class="ft">
+   <div><button class="sm ${e.lk?"on":""}" data-l="${e.id}">Helpful ${e.l}</button><button class="prep-lnk" data-pp="${e.co}">Prep Pack</button></div>
+   <span class="rd">Read →</span>
+  </div></article>`).join(""):`<div class="cd" style="text-align:center"><b>No experiences match</b><p style="margin:4px 0 10px">Clear filters or request this company.</p><button class="ev-btn" onclick="reqCompany()">Request a company</button></div>`;
+ $$("#el [data-l]").forEach(b=>b.onclick=ev=>{ev.stopPropagation();const e=EX.find(x=>x.id==b.dataset.l);e.lk=!e.lk;e.l+=e.lk?1:-1;list()});
+ $$("#el [data-pp]").forEach(b=>b.onclick=ev=>{ev.stopPropagation();openPrepPack(b.dataset.pp)});
+ $$("#el .cd[data-id]").forEach(c=>c.onclick=()=>read(+c.dataset.id));
+}
+function reqCompany(){
+ sheet("Request a company",`<p style="font-size:13px;color:var(--m);margin-bottom:10px">Tell us which company or sector you are preparing for and we will prioritize verified stories for it.</p>
+ <input class="fi" id="rcName" placeholder="Company name * (e.g. BCG, Kotak, L&amp;T)">
+ <select class="fi" id="rcSec">${ALL_SECTORS.slice(1).map(s=>`<option>${s}</option>`).join("")}</select>
+ <button class="btn bp" id="rcSub">Submit request</button>
+ ${requestedCos.length?`<div style="margin-top:12px"><b style="font-size:12px">Your requests</b>${requestedCos.map(r=>`<div class="row" style="margin-top:6px"><span>${r.n}</span><span class="sec-pill">${r.s}</span></div>`).join("")}</div>`:""}`);
+ $("#rcSub").onclick=()=>{const n=$("#rcName").value.trim();if(!n)return toast("Enter a company name");requestedCos.unshift({n,s:$("#rcSec").value});LS.set("xs_reqcos",requestedCos);toast("Requested "+n+"!");close()};
+}
+/* B7: Company Prep Pack */
+function openPrepPack(co){
+ const listCo=EX.filter(e=>e.co===co);
+ const allQs=[...new Set(listCo.flatMap(e=>e.qs||[]))];
+ const allTips=[...new Set(listCo.map(e=>e.tip))];
+ const isFol=profile.followed.includes(co);
+ sheet(co+" · Prep Pack",`<div class="hr" style="background:${CO_BG[co]||"#0b0f1a"}"><small>Prep pack &middot; ${listCo[0]?.sector.toUpperCase()||""}</small><b>${co}</b><p>${listCo.length} linked ${listCo.length===1?"experience":"experiences"} &middot; Combined rounds, questions &amp; tips.</p></div>
+ <button class="btn ${isFol?"bs":"bp"}" style="height:40px;margin:0 0 12px" id="ppFol">${isFol?"Following (Weekly Digest) ✓":"Follow "+co+" for Weekly Digest"}</button>
+ <b style="font-size:12.5px">Most-Asked Questions</b>
+ <div style="margin:6px 0 12px">${allQs.map(q=>`<div class="row" style="display:block;font-size:12.5px">${q}</div>`).join("")}</div>
+ <b style="font-size:12.5px">Top Tips</b>
+ <div style="margin:6px 0 12px">${allTips.map(t=>`<div class="row" style="display:block;background:var(--bs);font-size:12.5px">${t}</div>`).join("")}</div>
+ <b style="font-size:12.5px">Linked Experiences</b>
+ <div style="margin:6px 0">${listCo.map(e=>`<button class="row" style="width:100%;text-align:left" onclick="read(${e.id})"><span><b>${e.role}</b><div style="font-size:11px;color:var(--m)">${e.posted} &middot; ${e.batch}</div></span><span style="color:var(--b);font-weight:700">Read →</span></button>`).join("")}</div>`);
+ $("#ppFol").onclick=()=>{if(isFol)profile.followed=profile.followed.filter(x=>x!==co);else profile.followed.push(co);LS.set("xs_profile",profile);toast(isFol?"Unfollowed "+co:"Following "+co);openPrepPack(co)};
+}
+/* A9 + A10 + A17 + A18 + A20 + B9: Experience Detail */
+let replyTarget=null;
+function read(id){
+ const e=EX.find(x=>x.id===id);if(!e)return;
+ replyTarget=null;
+ const isRep=reportedIds.includes("ex-"+id);
+ function render(){
+  sheet(e.co,`<div style="display:flex;justify-content:flex-end;align-items:center;margin-bottom:8px">
+   <button class="msg-act warn" id="exRep" style="margin:0">${isRep?"Reported ✓":"Report"}</button>
+  </div>
+  <div class="hr" style="background:${CO_BG[e.co]||"#0b0f1a"}"><small>${e.sector.toUpperCase()} &middot; ${e.ty.toUpperCase()} &middot; ${e.out.toUpperCase()}</small><b>${e.co} &mdash; ${e.role}</b><p>${e.posted} &middot; ${e.batch} &middot; ${e.loc} &middot; ${e.ctc}</p></div>
+  <b style="font-size:12.5px">Summary</b><p style="font-size:13px;line-height:1.5;color:#273043;margin:4px 0 12px">${e.summary}</p>
+  <b style="font-size:12.5px">Rounds Timeline</b><div class="tl">${e.tl.map(t=>`<div><b>${t[0]}</b>${t[1]}</div>`).join("")}</div>
+  <b style="font-size:12.5px">Questions Asked</b><div style="margin:6px 0 12px">${(e.qs||[]).map(q=>`<div class="row" style="display:block;font-size:12.5px;margin-bottom:6px">${q}</div>`).join("")}</div>
+  <div class="row" style="background:var(--bs);display:block;margin-bottom:12px"><b>Tips:</b> ${e.tip}</div>
+  <div style="display:flex;gap:8px;margin-bottom:14px"><button class="ev-btn sec" style="flex:1" onclick="openPrepPack('${e.co}')">Open ${e.co} Prep Pack</button><button class="ev-btn" style="flex:1" onclick="toast('Invite link copied: ${profile.inviteCode}')">Invite a friend</button></div>
+  <b style="font-size:12px;letter-spacing:.04em;color:var(--m)">DISCUSSION (${e.chat.length})</b>
+  <div style="margin:8px 0">${e.chat.map(m=>`<div class="msg-box">${m.q?`<div class="msg-quote">${m.q}</div>`:""}<b>${m.by}</b> <span style="font-size:11px;color:var(--m)">&middot; ${m.t}</span><div style="margin-top:3px;line-height:1.4">${m.txt}</div><div class="msg-ft"><div><button class="msg-act" data-rpl="${m.id}">Reply</button></div></div></div>`).join("")||`<div style="font-size:12px;color:var(--m);padding:6px 0">No questions yet. Ask the author below.</div>`}</div>
+  ${replyTarget?`<div class="msg-quote" style="display:flex;justify-content:space-between;align-items:center"><span>Replying to: <b>${replyTarget.by}</b></span><button id="clrRep" style="font-weight:700">×</button></div>`:""}
+  <div style="display:flex;gap:8px"><input class="fi" id="exMsg" placeholder="${replyTarget?"Write a reply to "+replyTarget.by+"…":"Ask a question about this experience…"}" style="margin:0"><button class="btn bp" id="exSend" style="width:86px;height:42px">Send</button></div>`);
+  $("#exRep").onclick=()=>{if(!reportedIds.includes("ex-"+id)){reportedIds.push("ex-"+id);LS.set("xs_reported",reportedIds)}toast("Reported for moderator review");read(id)};
+  $$("[data-rpl]").forEach(b=>b.onclick=()=>{replyTarget=e.chat.find(x=>x.id==b.dataset.rpl);render()});
+  if($("#clrRep"))$("#clrRep").onclick=()=>{replyTarget=null;render()};
+  $("#exSend").onclick=()=>{
+   const t=$("#exMsg").value.trim();if(!t)return;
+   e.chat.push({id:Date.now(),by:"You ("+profile.name.split(" ")[0]+")",t:"Just now",txt:t,q:replyTarget?replyTarget.by+": "+replyTarget.txt:""});
+   if(replyTarget)toast("Reply sent & notified "+replyTarget.by);else toast("Question posted!");
+   replyTarget=null;render();
+  };
+ }
+ render();
+}
+function share(){
+ let ty="internship",ou="Selected";
+ sheet("Share Experience",`<input class="fi" id="sc" placeholder="Company *"><select class="fi" id="ssec">${ALL_SECTORS.slice(1).map(s=>`<option>${s}</option>`).join("")}</select><input class="fi" id="sr" placeholder="Role *"><input class="fi" id="sp" placeholder="Stipend / CTC (e.g. Rs 45K/mo)"><div class="fl" id="sty"><button class="on" data-v="internship">Internship</button><button data-v="full-time">Full-Time</button></div><div class="fl" id="sou"><button class="on" data-v="Selected">Selected</button><button data-v="Final Round">Final Round</button></div><textarea class="fi" id="ss" rows="3" placeholder="Summary &amp; key questions asked *"></textarea><button class="btn bp" id="sg">Publish experience</button>`);
+ const pick=(id,f)=>$$(id+" button").forEach(b=>b.onclick=()=>{$$(id+" button").forEach(x=>x.classList.toggle("on",x===b));f(b.dataset.v)});pick("#sty",v=>ty=v);pick("#sou",v=>ou=v);
+ $("#sg").onclick=()=>{const c=$("#sc").value.trim(),r=$("#sr").value.trim(),s=$("#ss").value.trim();if(!c||!r||!s)return toast("Fill company, role & summary");EX.unshift({id:Date.now(),co:c,i:c.slice(0,2).toUpperCase(),sector:$("#ssec").value,role:r,year:"2026",posted:"Posted Today",batch:profile.year||profile.std,a:profile.name,verified:false,vSource:"",loc:"India",ty,out:ou,ctc:$("#sp").value.trim()||"Shared soon",r:3,tags:["New"],summary:s,tl:[["Shared Summary",s]],qs:[s],tip:"Thanks for contributing!",l:1,lk:1,sv:0,nw:1,chat:[]});eSec="All";ef="all";eq="";close();exp();toast("Published! +150 XP")};
+}
 $("#fab").onclick=share;
-/* community */
-let cr="all",cq="",mood="";
-function comm(){$("#view").innerHTML=`<div class="pg v"><h1>Community</h1><p>Ask questions, share insights, grow together.</p>
-<div class="vibe"><b>No Gatekeeping Zone</b><p>Drop doubts, flex offers or get a resume roast from seniors.</p><span class="ty"><span><i></i><i></i><i></i></span><em id="tk" style="font-style:normal">Priya is typing in #dsa…</em></span></div>
-<div class="fl" id="rm">${[["all","All"],["technical","Technical"],["dsa","DSA"],["hr","HR"],["aptitude","Aptitude"],["resume","Resume Roast"],["win","Win Flex"]].map(r=>`<button data-r="${r[0]}" class="${cr===r[0]?"on":""}">${r[1]}</button>`).join("")}</div>
-<div class="sr">🔍<input id="cq" placeholder="Search discussions…" value="${cq}"></div>
-<div class="cp"><textarea id="cm" placeholder="Ask a doubt, drop a hot take, or flex a win…"></textarea><div><select id="cs"><option value="technical"># Technical</option><option value="dsa"># DSA</option><option value="hr"># HR</option><option value="aptitude"># Aptitude</option><option value="resume"># Resume Roast</option><option value="win"># Win Flex</option></select><button class="btn bp" id="cpb">Post (+25 XP)</button></div></div>
+
+/* ===== COMMUNITY (A4 spam/abuse filter + repeat limit + Report/Block + A14/A15 filters) ===== */
+let cr="all",cq="";
+function comm(){$("#view").innerHTML=`<div class="pg v"><h1>Community</h1><p>Moderated student discussions &mdash; safe &amp; spam-free</p>
+<div class="mod-note">Posts with spam links or abusive words are filtered automatically. Report or block any message if needed.</div>
+<div class="vibe"><b>Student discussions</b><p>Ask interview questions, share prep notes, or get resume feedback.</p><span class="ty"><span><i></i><i></i><i></i></span><em id="tk" style="font-style:normal">Priya is typing in #dsa…</em></span></div>
+<div class="fl-wrap"><div class="fl" id="rm">${[["all","All"],["technical","Technical"],["dsa","DSA"],["hr","HR"],["aptitude","Aptitude"],["resume","Resume Review"],["win","Win Flex"]].map(r=>`<button data-r="${r[0]}" class="${cr===r[0]?"on":""}">${r[1]}</button>`).join("")}</div></div>
+<div class="sr"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="cq" placeholder="Search discussions…" value="${cq}"></div>
+<div id="cActive"></div>
+<div class="cp"><textarea id="cm" placeholder="Ask a doubt or share a tip (no spam links)…"></textarea><div><select id="cs"><option value="technical"># Technical</option><option value="dsa"># DSA</option><option value="hr"># HR</option><option value="aptitude"># Aptitude</option><option value="resume"># Resume Review</option><option value="win"># Win Flex</option></select><button class="btn bp" id="cpb">Post</button></div></div>
 <div class="poll"><span class="bd" id="pc"></span><b>Biggest placement stress right now?</b><div id="po"></div></div><div id="cl"></div></div>`;
-$("#cq").oninput=e=>{cq=e.target.value;clist()};$$("#rm button").forEach(b=>b.onclick=()=>{cr=b.dataset.r;$$("#rm button").forEach(x=>x.classList.toggle("on",x===b));clist()});
-$("#cpb").onclick=()=>{const m=$("#cm").value.trim();if(!m)return;const r=$("#cs").value;POST.unshift({id:Date.now(),a:"You",i:"XS",b:"Member",rm:r,rl:"#"+$("#cs").selectedOptions[0].text.slice(2),mood,t:"Just now",m,nw:1,re:{"👍":[1,1],"🔥":[0,0]},rp:[]});$("#cm").value="";cr="all";comm();toast("Posted! +25 XP")};
+$("#cq").oninput=e=>{cq=e.target.value;clist()};
+$$("#rm button").forEach(b=>b.onclick=()=>{cr=b.dataset.r;$$("#rm button").forEach(x=>x.classList.toggle("on",x===b));clist()});
+$("#cpb").onclick=()=>{
+ const m=$("#cm").value.trim();if(!m)return;
+ const low=m.toLowerCase();
+ if(BAD_WORDS.some(w=>low.includes(w))||SPAM_LINK.test(m))return toast("Blocked: message contains abusive words or spam link");
+ if(Date.now()-lastPostAt<8000)return toast("Please wait a few seconds before posting again");
+ if(low===lastPostTxt)return toast("Duplicate post blocked");
+ lastPostAt=Date.now();lastPostTxt=low;
+ const r=$("#cs").value;
+ POST.unshift({id:Date.now(),a:profile.name,i:profile.name.slice(0,2).toUpperCase(),b:profile.eduType==="school"?profile.std:profile.year,rm:r,rl:"#"+$("#cs").selectedOptions[0].text.slice(2),mood:"",t:"Just now",m,nw:1,re:{"Helpful":[1,1],"Insight":[0,0]},rp:[]});
+ $("#cm").value="";cr="all";comm();toast("Posted! +25 XP");
+};
 const tk=["Priya is typing in #dsa…","Aarav posted an offer win in #winflex","3 seniors reviewing resumes…","Rohan shared Google OA tips…"];let ti=0;clearInterval(window._t);window._t=setInterval(()=>{const e=$("#tk");if(e)e.textContent=tk[++ti%4]},3200);
 poll();clist()}
-function poll(){$("#pc").textContent=pt.toLocaleString()+" votes"+(pv!==null?" · Voted ✓":"");$("#po").innerHTML=PO.map((o,i)=>`<button class="po ${pv===i?"on":""}" data-p="${i}"><i style="width:${pv!==null?Math.round(o.v/pt*100):0}%"></i><span>${pv===i?"✓ ":""}${o.t}</span><span>${pv!==null?Math.round(o.v/pt*100)+"%":"Vote"}</span></button>`).join("");
+function poll(){$("#pc").textContent=pt.toLocaleString()+" votes"+(pv!==null?" · Voted":"");$("#po").innerHTML=PO.map((o,i)=>`<button class="po ${pv===i?"on":""}" data-p="${i}"><i style="width:${pv!==null?Math.round(o.v/pt*100):0}%"></i><span>${pv===i?"✓ ":""}${o.t}</span><span>${pv!==null?Math.round(o.v/pt*100)+"%":"Vote"}</span></button>`).join("");
 $$("#po button").forEach(b=>b.onclick=()=>{const i=+b.dataset.p;if(pv===i)return;if(pv===null)pt++;else PO[pv].v--;pv=i;PO[i].v++;poll();toast("Vote counted! +5 XP")})}
-function clist(){const q=cq.toLowerCase();const a=POST.filter(p=>(cr==="all"||p.rm===cr)&&(!q||(p.a+p.m+p.rl).toLowerCase().includes(q)));
-$("#cl").innerHTML=a.length?a.map((p,i)=>`<article class="cd ${p.nw?"new":""}" style="animation-delay:${i*50}ms"><div class="ch"><div class="au"><div class="av" style="background:${grads[(i+1)%4]}">${p.i}</div><div><b>${p.a}</b><small>${p.b} · ${p.t}</small></div></div><span class="bd">${p.rl}</span></div>${p.mood?`<div class="tags"><span>${p.mood}</span></div>`:""}<p style="-webkit-line-clamp:4;color:#1e293b;font-size:13.5px">${p.m}</p><div class="ft"><div>${Object.entries(p.re).map(([k,v])=>`<button class="sm ${v[1]?"on":""}" data-p="${p.id}" data-k="${k}">${k} ${v[0]}</button>`).join("")}</div><button class="rd" data-t="${p.id}">see post ↗ ${p.rp.length}</button></div></article>`).join(""):`<div class="cd" style="text-align:center"><b>No posts in this room yet</b></div>`;
-$$("#cl [data-k]").forEach(b=>b.onclick=()=>{const p=POST.find(x=>x.id==b.dataset.p),v=p.re[b.dataset.k];v[1]=v[1]?0:1;v[0]+=v[1]?1:-1;clist()});
-$$("#cl [data-t]").forEach(b=>b.onclick=()=>thread(+b.dataset.t))}
-function thread(id){const p=POST.find(x=>x.id===id);sheet(p.rl+" · Thread",`<div class="row" style="display:block"><b>${p.a}</b><div style="margin-top:4px;line-height:1.5">${p.m}</div></div><b style="font-size:11px;letter-spacing:.08em;color:var(--m)">REPLIES (${p.rp.length})</b><div style="margin:8px 0">${p.rp.map(r=>`<div class="row" style="display:block;background:${r[0].startsWith("You")?"var(--bs)":"#fff"}"><b>${r[0]}</b><div style="color:#3a4258;margin-top:2px">${r[1]}</div></div>`).join("")||`<div style="color:var(--m);font-size:12px;padding:8px 0">Be the first to reply.</div>`}</div><div style="display:flex;gap:8px"><input class="fi" id="ri" placeholder="Drop a helpful reply…" style="margin:0"><button class="btn bp" id="rb" style="width:90px;height:42px">Send</button></div>`);
-$("#rb").onclick=()=>{const t=$("#ri").value.trim();if(!t)return;p.rp.push(["You (XS)",t]);thread(id);clist();toast("Reply posted! +10 XP")}}
-/* jobs — animated professional page */
+function clist(){
+ const q=cq.toLowerCase();
+ const a=POST.filter(p=>!blockedUsers.includes(p.a)&&(cr==="all"||p.rm===cr)&&(!q||(p.a+p.m+p.rl).toLowerCase().includes(q)));
+ const chips=[];if(cr!=="all")chips.push("#"+cr);if(q)chips.push('"'+cq+'"');
+ $("#cActive").innerHTML=`<div class="af-bar"><div class="af-chips"><span><b>${a.length}</b> posts</span>${chips.map(c=>`<span class="af-chip">${c}</span>`).join("")}${blockedUsers.length?`<span class="af-chip">${blockedUsers.length} blocked</span>`:""}</div>${chips.length?`<button class="af-clear" id="cClr">Clear all</button>`:""}</div>`;
+ if($("#cClr"))$("#cClr").onclick=()=>{cr="all";cq="";comm()};
+ $("#cl").innerHTML=a.length?a.map((p,i)=>`<article class="cd ${p.nw?"new":""}" style="animation-delay:${i*45}ms"><div class="ch"><div class="au"><div class="av" style="background:${grads[(i+1)%4]}">${p.i}</div><div><b>${p.a}</b><small>${p.b} &middot; ${p.t}</small></div></div><span class="bd">${p.rl}</span></div>${p.mood?`<div class="tags"><span>${p.mood}</span></div>`:""}<p style="-webkit-line-clamp:4;color:#1e293b;font-size:13.5px">${p.m}</p>
+ <div class="ft"><div>${Object.entries(p.re).map(([k,v])=>`<button class="sm ${v[1]?"on":""}" data-p="${p.id}" data-k="${k}">${k} ${v[0]}</button>`).join("")}</div><button class="rd" data-t="${p.id}">Reply ${p.rp.length}</button></div>
+ <div style="display:flex;gap:12px;margin-top:8px"><button class="msg-act warn" data-rep="${p.id}">${reportedIds.includes("p-"+p.id)?"Reported":"Report"}</button>${p.a!==profile.name?`<button class="msg-act" style="color:#475569" data-blk="${p.a}">Block ${p.a.split(" ")[0]}</button>`:""}</div></article>`).join(""):`<div class="cd" style="text-align:center"><b>No posts match</b></div>`;
+ $$("#cl [data-k]").forEach(b=>b.onclick=()=>{const p=POST.find(x=>x.id==b.dataset.p),v=p.re[b.dataset.k];v[1]=v[1]?0:1;v[0]+=v[1]?1:-1;clist()});
+ $$("#cl [data-t]").forEach(b=>b.onclick=()=>thread(+b.dataset.t));
+ $$("#cl [data-rep]").forEach(b=>b.onclick=()=>{const key="p-"+b.dataset.rep;if(!reportedIds.includes(key))reportedIds.push(key);LS.set("xs_reported",reportedIds);toast("Message sent to moderators");clist()});
+ $$("#cl [data-blk]").forEach(b=>b.onclick=()=>{const u=b.dataset.blk;if(!blockedUsers.includes(u))blockedUsers.push(u);LS.set("xs_blocked",blockedUsers);toast("Blocked "+u);clist()});
+}
+function thread(id){const p=POST.find(x=>x.id===id);sheet(p.rl+" · Thread",`<div class="row" style="display:block"><b>${p.a}</b><div style="margin-top:4px;line-height:1.5">${p.m}</div></div><b style="font-size:11px;letter-spacing:.08em;color:var(--m)">REPLIES (${p.rp.length})</b><div style="margin:8px 0">${p.rp.map(r=>`<div class="row" style="display:block;background:${r[0].startsWith("You")?"var(--bs)":"#fff"}"><b>${r[0]}</b><div style="color:#273043;margin-top:2px">${r[1]}</div></div>`).join("")||`<div style="color:var(--m);font-size:12px;padding:8px 0">Be the first to reply.</div>`}</div><div style="display:flex;gap:8px"><input class="fi" id="ri" placeholder="Drop a helpful reply…" style="margin:0"><button class="btn bp" id="rb" style="width:90px;height:42px">Send</button></div>`);
+$("#rb").onclick=()=>{const t=$("#ri").value.trim();if(!t)return;if(BAD_WORDS.some(w=>t.toLowerCase().includes(w))||SPAM_LINK.test(t))return toast("Blocked: spam or abusive content");p.rp.push(["You ("+profile.name.split(" ")[0]+")",t]);thread(id);clist();toast("Reply posted! +10 XP")}}
+
+/* ===== JOBS (A5 Notify me + A14/A15 active chips & scrollable ribbon + B4 Tracker + Tal Boss radar kept intact) ===== */
 function jobs(){
 const H=HUBS[jCity];
 $("#view").innerHTML=`<div class="pg v">
 <h1>Jobs &amp; Interns</h1>
 <p>Find great startup jobs near you</p>
-
-<!-- Tal Boss Interactive Radar Map Card -->
 <section class="jm-card" aria-label="Startup jobs near you">
  <div class="jm-ring-ico"><i></i></div>
  <div class="jm-city">${jCity}</div>
@@ -620,109 +1193,183 @@ $("#view").innerHTML=`<div class="pg v">
  </div>
  <button type="button" class="jm-hub" id="jmHubBtn">
   <span class="jm-thumb"><svg width="42" height="42" viewBox="0 0 40 40" fill="none"><rect x="6" y="16" width="10" height="22" rx="1.5" fill="#fff" opacity=".92"/><rect x="18" y="8" width="12" height="30" rx="1.5" fill="#1e3a8a" opacity=".82"/><rect x="21" y="13" width="6" height="2" rx="1" fill="#93c5fd"/><rect x="21" y="18" width="6" height="2" rx="1" fill="#93c5fd"/><rect x="21" y="23" width="6" height="2" rx="1" fill="#93c5fd"/></svg></span>
-  <span>
-   <span class="jm-hub-k">Popular Hub</span>
-   <span class="jm-hub-t" style="display:block">${H.hub}</span>
-   <span class="jm-hub-s" style="display:block">${H.hubSub}</span>
-   <span class="jm-hub-tags">${H.tags.map(t=>`<span>${t}</span>`).join("")}</span>
-  </span>
+  <span><span class="jm-hub-k">Popular Hub</span><span class="jm-hub-t" style="display:block">${H.hub}</span><span class="jm-hub-s" style="display:block">${H.hubSub}</span><span class="jm-hub-tags">${H.tags.map(t=>`<span>${t}</span>`).join("")}</span></span>
   <span class="jm-go">→</span>
  </button>
 </section>
-
-<div class="jb-live">
- <div class="jb-live-l"><span class="jb-dot"></span><span>Hiring live now</span></div>
- <div class="jb-kpi"><span><b>37</b> new</span><span><b>${JOBS.filter(j=>j.ap).length}</b> applied</span></div>
-</div>
-<div class="kk" style="padding:0 2px 8px"><span>Top Picks</span><span style="color:var(--b)">Swipe →</span></div>
-<div class="jb-spot">
- ${JOBS.slice(0,3).map(j=>`<button class="jb-sp" type="button" onclick="jobDetail(${j.id})">
-  <span class="jb-sp-glow" style="background:${j.bg}"></span>
-  <div class="jb-sp-top"><span class="jb-logo" style="width:34px;height:34px;border-radius:10px;background:${j.bg};font-size:12px">${j.ini}</span><span class="jb-sp-tag">${j.match}% MATCH</span></div>
-  <b>${j.role}</b><small>${j.co} · ${j.loc} · ${j.mode}</small>
-  <div class="jb-sp-pay">${j.pay}</div>
- </button>`).join("")}
-</div>
-<div class="sr"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="jq" placeholder="Search role, company, skill, city…" value="${jq}"></div>
-<div class="fl" id="jf">${[["all","All"],["internship","Internships"],["full-time","Full-Time"],["remote","Remote"],["saved","Saved"],["applied","Applied"]].map(f=>`<button data-f="${f[0]}" class="${jf===f[0]?"on":""}">${f[1]}</button>`).join("")}</div>
+<div class="jb-live"><div class="jb-live-l"><span class="jb-dot"></span><span>${JOBS.length} recent openings</span></div><button style="font:700 11px var(--mo);color:#fff;background:rgba(255,255,255,.16);padding:4px 9px;border-radius:99px" onclick="openTracker()">Tracker (${apps.length})</button></div>
+<div class="sr"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="jq" placeholder="Search role, company, skill, city…" value="${jq}"></div>
+<div class="fl-wrap"><div class="fl" id="jf">${[["all","All"],["internship","Internships"],["full-time","Full-Time"],["remote","Remote"],["saved","Saved"],["applied","Applied"]].map(f=>`<button data-f="${f[0]}" class="${jf===f[0]?"on":""}">${f[1]}</button>`).join("")}</div></div>
+<div id="jActive"></div>
 <div id="jl"></div></div>`;
 $$(".jm-tabs button").forEach(b=>b.onclick=()=>{jCity=b.dataset.city;jobs();toast("Showing hubs in "+jCity)});
-$$(".jm-tools button").forEach(b=>b.onclick=()=>{jTool=b.dataset.tool;$$(".jm-tools button").forEach(x=>x.classList.toggle("on",x===b));toast(({loc:"Centered on you",off:"Startup offices shown",caf:"Work cafes nearby",met:"Metro stations shown"})[jTool])});
-$("#jmHubBtn").onclick=()=>{jq=jCity;$("#jq").value=jCity;jlist();toast("Filtered jobs in "+jCity);$("#jq").scrollIntoView({behavior:"smooth",block:"center"})};
+$$(".jm-tools button").forEach(b=>b.onclick=()=>{jTool=b.dataset.tool;$$(".jm-tools button").forEach(x=>x.classList.toggle("on",x===b))});
+$("#jmHubBtn").onclick=()=>{jq=jCity;$("#jq").value=jCity;jlist();$("#jq").scrollIntoView({behavior:"smooth",block:"center"})};
 $("#jq").oninput=e=>{jq=e.target.value;jlist()};
 $$("#jf button").forEach(b=>b.onclick=()=>{jf=b.dataset.f;$$("#jf button").forEach(x=>x.classList.toggle("on",x===b));jlist()});
 jlist()}
 function jlist(){
-const q=jq.toLowerCase();
-const a=JOBS.filter(j=>{
- if(jf==="internship"&&j.ty!=="internship")return false;
- if(jf==="full-time"&&j.ty!=="full-time")return false;
- if(jf==="remote"&&j.mode!=="Remote")return false;
- if(jf==="saved"&&!j.sv)return false;
- if(jf==="applied"&&!j.ap)return false;
- if(q&&!(j.role+" "+j.co+" "+j.loc+" "+j.skills.join(" ")).toLowerCase().includes(q))return false;
- return true;
-});
-$("#jl").innerHTML=a.length?a.map((j,i)=>`<article class="jb-card" style="animation-delay:${i*65}ms" data-jid="${j.id}">
- <div class="jb-hd">
-  <div class="jb-co-row">
-   <span class="jb-logo" style="background:${j.bg}">${j.ini}</span>
-   <div style="min-width:0">
-    <div class="jb-role">${j.role}</div>
-    <div class="jb-meta"><span>${j.co}</span><span class="jb-ver">✓</span><span>· ${j.loc} · ${j.mode}</span></div>
-   </div>
-  </div>
-  <button class="jb-sv ${j.sv?"on":""}" type="button" data-jsv="${j.id}" aria-label="Save job">
-   <svg width="15" height="15" viewBox="0 0 24 24" fill="${j.sv?"currentColor":"none"}" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M19 21l-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
-  </button>
- </div>
- <div class="jb-pay-row"><span class="jb-pay">${j.pay}</span><span class="jb-badge ${j.tagCls}">${j.tag}</span></div>
- <div class="jb-match">
-  <div class="jb-match-top"><span>Profile match</span><b>${j.match}%</b></div>
-  <div class="jb-bar"><i data-w="${j.match}"></i></div>
- </div>
- <div class="jb-tags">${j.skills.map(s=>`<span>${s}</span>`).join("")}</div>
- <div class="jb-ft">
-  <span class="jb-age">${j.posted} · ${j.apps} applicants</span>
-  <button class="jb-apply ${j.ap?"done":""}" type="button" data-jap="${j.id}">${j.ap?"Applied ✓":"Apply ↗"}</button>
- </div>
-</article>`).join(""):`<div class="cd" style="text-align:center"><b>No matching jobs</b><p style="margin:4px 0 0">Try another filter or clear your search.</p></div>`;
-requestAnimationFrame(()=>requestAnimationFrame(()=>{$$("#jl .jb-bar i").forEach(el=>{el.style.width=el.dataset.w+"%"})}));
-$$("#jl [data-jsv]").forEach(b=>b.onclick=ev=>{ev.stopPropagation();const j=JOBS.find(x=>x.id==b.dataset.jsv);j.sv=!j.sv;toast(j.sv?"Job saved":"Removed from saved");jlist()});
-$$("#jl [data-jap]").forEach(b=>b.onclick=ev=>{ev.stopPropagation();const j=JOBS.find(x=>x.id==b.dataset.jap);if(j.ap)return toast("Already applied to "+j.co);quickApply(j.id)});
-$$("#jl .jb-card").forEach(c=>c.onclick=()=>jobDetail(+c.dataset.jid))}
+ const q=jq.toLowerCase();
+ const a=JOBS.filter(j=>{
+  if(jf==="internship"&&j.ty!=="internship")return false;
+  if(jf==="full-time"&&j.ty!=="full-time")return false;
+  if(jf==="remote"&&j.mode!=="Remote")return false;
+  if(jf==="saved"&&!j.sv)return false;
+  if(jf==="applied"&&!j.ap)return false;
+  if(q&&!(j.role+" "+j.co+" "+j.loc+" "+j.skills.join(" ")).toLowerCase().includes(q))return false;
+  return true;
+ });
+ const chips=[];if(jf!=="all")chips.push(jf);if(q)chips.push('"'+jq+'"');
+ $("#jActive").innerHTML=`<div class="af-bar"><div class="af-chips"><span><b>${a.length}</b> jobs</span>${chips.map(c=>`<span class="af-chip">${c}</span>`).join("")}</div>${chips.length?`<button class="af-clear" id="jClr">Clear all</button>`:""}</div>`;
+ if($("#jClr"))$("#jClr").onclick=()=>{jf="all";jq="";jobs()};
+ $("#jl").innerHTML=a.length?a.map((j,i)=>`<article class="jb-card" style="animation-delay:${i*55}ms" data-jid="${j.id}">
+  <div class="jb-hd"><div class="jb-co-row"><span class="jb-logo" style="background:${j.bg}">${j.ini}</span><div style="min-width:0"><div class="jb-role">${j.role}</div><div class="jb-meta"><span>${j.co}</span><span class="jb-ver">✓</span><span>&middot; ${j.loc} &middot; ${j.mode}</span></div></div></div>
+  <button class="jb-sv ${j.sv?"on":""}" type="button" data-jsv="${j.id}" aria-label="Save job"><svg width="15" height="15" viewBox="0 0 24 24" fill="${j.sv?"currentColor":"none"}" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button></div>
+  <div class="jb-pay-row"><span class="jb-pay">${j.pay}</span><span class="jb-badge ${j.tagCls}">${j.tag}</span></div>
+  <div class="jb-match"><div class="jb-match-top"><span>Profile match</span><b>${j.match}%</b></div><div class="jb-bar"><i data-w="${j.match}"></i></div></div>
+  <div class="jb-tags">${j.skills.map(s=>`<span>${s}</span>`).join("")}</div>
+  <div class="jb-ft"><span class="jb-age">${j.posted} &middot; ${j.apps} applicants</span><button class="jb-apply ${j.ap?"done":""}" type="button" data-jap="${j.id}">${j.ap?"Applied ✓":"Apply ↗"}</button></div>
+ </article>`).join(""):`<div class="cd" style="text-align:center"><b>No matching jobs right now</b><p style="margin:4px 0 12px">Get notified when new roles match your filter.</p><button class="ev-btn" onclick="toast('Job alert saved — we will notify you!')">Notify me</button></div>`;
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{$$("#jl .jb-bar i").forEach(el=>{el.style.width=el.dataset.w+"%"})}));
+ $$("#jl [data-jsv]").forEach(b=>b.onclick=ev=>{ev.stopPropagation();const j=JOBS.find(x=>x.id==b.dataset.jsv);j.sv=!j.sv;toast(j.sv?"Job saved":"Removed");jlist()});
+ $$("#jl [data-jap]").forEach(b=>b.onclick=ev=>{ev.stopPropagation();const j=JOBS.find(x=>x.id==b.dataset.jap);if(j.ap)return toast("Already applied");quickApply(j.id)});
+ $$("#jl .jb-card").forEach(c=>c.onclick=()=>jobDetail(+c.dataset.jid));
+}
 function jobDetail(id){
-const j=JOBS.find(x=>x.id===id);
-sheet(j.co,`<div class="hr" style="background:radial-gradient(circle at 88% 20%,${j.bg}88,transparent 58%),linear-gradient(135deg,#0b0f1a,#142257)">
- <small>${j.ty.toUpperCase()} · ${j.mode.toUpperCase()} · ${j.match}% MATCH</small>
- <b>${j.role}</b><p>${j.co} · ${j.loc} · ${j.posted}</p></div>
- <div class="jb-grid2">
-  <div class="jb-stat"><small>Compensation</small><b>${j.pay}</b></div>
-  <div class="jb-stat"><small>Eligibility</small><b>${j.exp}</b></div>
-  <div class="jb-stat"><small>Applicants</small><b>${j.apps} applied</b></div>
-  <div class="jb-stat"><small>Status</small><b style="color:${j.ap?"#059669":"var(--b)"}">${j.ap?"Applied ✓":"Open now"}</b></div>
- </div>
- <b style="font-size:12px">About the role</b>
- <p style="font-size:13px;line-height:1.55;color:#3a4258;margin:6px 0 12px">${j.about}</p>
- <b style="font-size:12px">Skills</b>
- <div class="jb-tags" style="margin:7px 0 12px">${j.skills.map(s=>`<span>${s}</span>`).join("")}</div>
- <b style="font-size:12px">Perks</b>
- <div style="margin:7px 0 14px">${j.perks.map(p=>`<div class="row" style="margin-bottom:6px;padding:9px 12px"><span>${p}</span><span style="color:var(--b);font-weight:700">✓</span></div>`).join("")}</div>
- <button class="btn bp" ${j.ap?"style=\"background:#059669\"":""} onclick="${j.ap?"toast('Application already submitted')":`quickApply(${j.id})`}">${j.ap?"Applied ✓":"Quick Apply in 1 Tap →"}</button>`);
+ const j=JOBS.find(x=>x.id===id);
+ sheet(j.co,`<div class="hr" style="background:radial-gradient(circle at 88% 20%,${j.bg}88,transparent 58%),linear-gradient(135deg,#0b0f1a,#142257)"><small>${j.ty.toUpperCase()} &middot; ${j.mode.toUpperCase()} &middot; ${j.match}% MATCH</small><b>${j.role}</b><p>${j.co} &middot; ${j.loc} &middot; ${j.posted}</p></div>
+ <div class="jb-grid2"><div class="jb-stat"><small>Pay</small><b>${j.pay}</b></div><div class="jb-stat"><small>Eligibility</small><b>${j.exp}</b></div></div>
+ <p style="font-size:13px;line-height:1.5;color:#273043;margin-bottom:12px">${j.about}</p>
+ <div style="display:flex;gap:8px"><button class="btn bp" style="flex:1" onclick="${j.ap?"toast('Already applied')":`quickApply(${j.id})`}">${j.ap?"Applied ✓":"Apply now"}</button><button class="btn bs" style="flex:1;margin:0" onclick="trackApp('j${j.id}','Job','${j.role}','${j.co}','Rolling')">+ Track</button></div>`);
 }
 function quickApply(id){
-const j=JOBS.find(x=>x.id===id);
-sheet("Apply · "+j.co,`<div class="row" style="background:var(--bs);border-color:var(--bl);margin-bottom:12px"><span><b>${j.role}</b><div style="font-size:11.5px;color:var(--m)">${j.co} · ${j.pay}</div></span><span class="bd">${j.match}%</span></div>
- <input class="fi" id="qaName" placeholder="Full name *" value="XShare Student">
- <input class="fi" id="qaEmail" type="email" placeholder="Email address *" value="student@xshare.app">
- <input class="fi" id="qaLink" placeholder="GitHub / Portfolio URL (optional)">
- <div class="row" style="margin-bottom:14px"><span>Resume attached</span><b style="color:var(--b)">SWE_Intern_v4.pdf</b></div>
- <button class="btn bp" id="qaSend">Submit Application →</button>`);
-$("#qaSend").onclick=()=>{
- if(!$("#qaName").value.trim()||!$("#qaEmail").value.trim())return toast("Enter name and email");
- j.ap=1;j.apps+=1;
- $("#sb").innerHTML=`<div class="jb-ok"><div class="jb-ok-ring">✓</div><b style="font:800 19px var(--d)">Application Sent!</b><p style="font-size:13px;color:var(--m);margin:6px 0 18px;line-height:1.5">Your profile has been sent to <b>${j.co}</b> for ${j.role}. Track updates in Notifications.</p><button class="btn bp" onclick="close();jobs()">Back to Jobs</button></div>`;
- toast("Applied to "+j.co+"! +20 XP");
-};
+ const j=JOBS.find(x=>x.id===id);
+ sheet("Apply · "+j.co,`<input class="fi" id="qaName" value="${profile.name}"><input class="fi" id="qaEmail" value="student@xshare.app"><div class="row" style="margin-bottom:12px"><span>Resume</span><b style="color:var(--b)">SWE_Intern_v4.pdf</b></div><button class="btn bp" id="qaSend">Submit application</button>`);
+ $("#qaSend").onclick=()=>{j.ap=1;j.apps+=1;trackApp("j"+j.id,"Job",j.role,j.co,"Applied today");$("#sb").innerHTML=`<div class="jb-ok"><div class="jb-ok-ring">✓</div><b style="font:800 19px var(--d)">Application Sent!</b><p style="font-size:13px;color:var(--m);margin:6px 0 18px">Tracked automatically in My Applications.</p><button class="btn bp" onclick="close();jobs()">Back to Jobs</button></div>`;toast("Applied to "+j.co+"! +20 XP")};
 }
+
+/* ===== EVENTS HUB: Hackathons + Case Comps (A6, A16, B1, B4, B5) ===== */
+function events(){
+ const pool=EVENTS.filter(e=>e.kind===evTab&&(!evEligOnly||e.level==="both"||e.level===profile.eduType));
+ const open=pool.filter(e=>!e.closed).sort((a,b)=>a.daysLeft-b.daysLeft);
+ const past=pool.filter(e=>e.closed);
+ $("#view").innerHTML=`<div class="pg v"><h1>Events Hub</h1><p>Hackathons &amp; case comps with clear eligibility and deadlines</p>
+ <div class="ev-seg" id="evSeg"><button data-k="hackathon" class="${evTab==="hackathon"?"on":""}">Hackathons</button><button data-k="case" class="${evTab==="case"?"on":""}">Case Comps</button></div>
+ <div class="af-bar"><button class="af-chip" id="evEligBtn" style="${evEligOnly?"background:var(--k);color:#fff;border-color:var(--k)":""}">${evEligOnly?"✓ ":""}Eligible for me (${profile.eduType})</button><button class="af-clear" onclick="openTracker()">Tracker (${apps.length})</button></div>
+ <b style="font-size:12px;color:var(--m);display:block;margin:8px 0">Open (${open.length})</b>
+ ${open.map(e=>evCard(e)).join("")||`<div class="cd" style="text-align:center"><b>No open events match</b></div>`}
+ ${past.length?`<b style="font-size:12px;color:var(--m);display:block;margin:14px 0 8px">Past (${past.length})</b>${past.map(e=>evCard(e)).join("")}`:""}</div>`;
+ $$("#evSeg button").forEach(b=>b.onclick=()=>{evTab=b.dataset.k;events()});
+ $("#evEligBtn").onclick=()=>{evEligOnly=!evEligOnly;events()};
+}
+function evCard(e){
+ const tracked=apps.some(a=>a.id==="ev"+e.id);
+ return `<article class="ev-card ${e.closed?"past":""}"><div class="ev-top"><div class="ev-title">${e.title}</div><span class="ev-dl ${e.closed?"closed":e.daysLeft<=7?"urgent":"open"}">${e.closed?"Closed":"Closes in "+e.daysLeft+"d"}</span></div>
+ <div style="font-size:12px;color:var(--m)">${e.org}</div>
+ <div class="ev-elig"><b>Eligibility:</b> ${e.elig}</div>
+ <div class="ev-meta"><span>Prize: ${e.prize}</span><span>${e.team}</span><span>${e.level==="both"?"School & College":e.level==="school"?"School":"College"}</span></div>
+ ${e.closed&&e.approach?`<div class="mod-note" style="margin-bottom:8px"><b>Past finalist approach:</b> ${e.approach}</div>`:""}
+ <div class="ev-ft">${e.closed?`<span class="ev-btn sec" style="cursor:default">Ended</span>`:`<button class="ev-btn ${tracked?"trk":""}" onclick="trackApp('ev${e.id}','${e.kind==="case"?"Case Comp":"Hackathon"}','${e.title}','${e.org}','${e.daysLeft} days');events()">${tracked?"Tracked ✓":"+ Track"}</button><button class="ev-btn sec" onclick="openTeamFinder(${e.id})">Looking for team</button>`}</div></article>`;
+}
+/* B5: Team Finder */
+function openTeamFinder(evId){
+ const e=EVENTS.find(x=>x.id===evId);
+ if(!teams[evId])teams[evId]=[];
+ function render(){
+  sheet("Team Finder · "+e.title,`<p style="font-size:12px;color:var(--m);margin-bottom:10px">${e.team} &middot; Post your skills or send a join request.</p>
+  <input class="fi" id="tfSk" placeholder="Your skills (e.g. React, ML, Pitch)">
+  <button class="btn bp" id="tfPost" style="height:40px;margin-bottom:12px">Post I&rsquo;m looking for a team</button>
+  ${teams[evId].map((t,i)=>`<div class="row" style="display:block"><div style="display:flex;justify-content:space-between;align-items:center"><b>${t.by}</b><button class="ev-btn ${t.joined?"trk":""}" data-tj="${i}">${t.joined?"Joined · Chat":"Request to join"}</button></div><div style="font-size:11.5px;color:var(--b);margin:3px 0">${t.skills}</div><div style="font-size:12px;color:var(--m)">${t.note}</div></div>`).join("")||`<div style="font-size:12px;color:var(--m);text-align:center;padding:8px 0">Be the first to post for this event.</div>`}`);
+  $("#tfPost").onclick=()=>{const sk=$("#tfSk").value.trim();if(!sk)return toast("Add your skills");teams[evId].unshift({by:profile.name+" ("+(profile.eduType==="school"?profile.std:profile.year)+")",skills:sk,note:"Open to collaborating for "+e.title,joined:true});LS.set("xs_teams",teams);toast("Posted to Team Finder!");render()};
+  $$("[data-tj]").forEach(b=>b.onclick=()=>{teams[evId][+b.dataset.tj].joined=true;LS.set("xs_teams",teams);toast("Join request accepted — shared chat unlocked!");render()});
+ }
+ render();
+}
+
+/* ===== ARCADE (A13 Live/Retry Leaderboard + A19 How to Play + B8 Per-game & College Boards) ===== */
+function arcade(){
+ const board=AR_BOARDS[lbTab]||AR_BOARDS.overall;
+ $("#view").innerHTML=`<div class="pg v"><h1>XShare Arcade</h1><p>Daily practice games &middot; Leaderboards reset every Monday</p>
+ ${AR_GAMES.map(g=>`<div class="ar-game"><div><b>${g.name}</b><small>${g.desc}</small></div><div class="ar-btns"><button class="ar-help" onclick="howToPlay('${g.id}')" aria-label="How to play">?</button><button class="ev-btn" onclick="howToPlay('${g.id}',true)">Play</button></div></div>`).join("")}
+ <div class="lb-box">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><b style="font:800 15px var(--d)">Leaderboards</b><button class="af-clear" id="togOff">${lbOffline?"Retry live":"Simulate offline"}</button></div>
+  ${lbOffline?`<div class="lb-off"><span>Offline — showing saved ranks (Last updated: ${lbUpdated})</span><button class="ev-btn" style="padding:4px 9px;font-size:10px" id="lbRetry">Retry</button></div>`:`<div style="font-size:11px;color:var(--m);margin-bottom:8px">Updated ${lbUpdated} &middot; Resets weekly</div>`}
+  <div class="fl-wrap"><div class="fl" id="lbTabs">${[["overall","Overall"],["dsa","DSA"],["apt","Aptitude"],["sys","Sys Design"],["college","My College"]].map(t=>`<button data-lt="${t[0]}" class="${lbTab===t[0]?"on":""}">${t[1]}</button>`).join("")}</div></div>
+  ${board.map((r,i)=>`<div class="lb-row ${r[3]?"me":""}"><span><span class="lb-rk">#${i+1}</span> <b>${r[0]}</b> <small style="color:var(--m)">${r[1]}</small></span><b style="font-family:var(--mo)">${r[2]} XP</b></div>`).join("")}
+ </div></div>`;
+ $$("#lbTabs button").forEach(b=>b.onclick=()=>{lbTab=b.dataset.lt;arcade()});
+ $("#togOff").onclick=()=>{lbOffline=!lbOffline;if(!lbOffline)lbUpdated="Just now";arcade()};
+ if($("#lbRetry"))$("#lbRetry").onclick=()=>{lbOffline=false;lbUpdated="Just now";toast("Leaderboard refreshed!");arcade()};
+}
+/* A19: One-screen How to Play before first round */
+function howToPlay(gid,startBtn){
+ const g=AR_GAMES.find(x=>x.id===gid);
+ sheet("How to play · "+g.name,`<div class="hr"><small>How to play</small><b>${g.name}</b><p>${g.desc}</p></div>
+ ${g.rules.map((r,i)=>`<div class="row" style="justify-content:flex-start;gap:10px"><b style="color:var(--b)">${i+1}.</b><span>${r}</span></div>`).join("")}
+ <button class="btn bp" style="margin-top:8px" onclick="playGame('${gid}')">${startBtn?"Start Round →":"Got it, Play →"}</button>`);
+}
+function playGame(gid){
+ const g=AR_GAMES.find(x=>x.id===gid);
+ sheet(g.name,`<div class="dq-q" style="margin-bottom:12px">${g.q.q}</div>${g.q.opts.map((o,i)=>`<button class="dq-opt" data-go="${i}"><span>${o}</span></button>`).join("")}`);
+ $$("[data-go]").forEach(b=>b.onclick=()=>{const ok=+b.dataset.go===g.q.ans;b.classList.add(ok?"right":"wrong");if(ok){profile.xp+=25;LS.set("xs_profile",profile);toast("Correct! +25 XP on leaderboard")}else toast("Not quite — try again tomorrow");setTimeout(()=>{close();arcade()},900)});
+}
+
+/* interactive roaming boy mascot */
+let buddyTimer=null,buddyHide=null,bx=26,by=110,bStarted=false;
+function moveBuddy(fast){
+ const ph=$("#phone"),bd=$("#buddy");if(!ph||!bd||bd.style.display==="none")return;
+ const maxX=Math.max(16,ph.clientWidth-68);
+ const minY=72,maxY=Math.max(140,ph.clientHeight-206);
+ const nx=Math.round(12+Math.random()*(maxX-12));
+ const ny=Math.round(minY+Math.random()*(maxY-minY));
+ bd.classList.toggle("fast",!!fast);
+ bd.classList.toggle("flip",nx<bx);
+ bx=nx;by=ny;
+ bd.style.transform=`translate3d(${bx}px,${by}px,0)`;
+ // Occasional playful jump during roam
+ if(fast||Math.random()<0.42){
+  bd.classList.remove("jumping");void bd.offsetWidth;bd.classList.add("jumping");
+  setTimeout(()=>bd.classList.remove("jumping"),650);
+ }
+ placeBubble();
+}
+function placeBubble(){
+ const ph=$("#phone"),say=$("#buddySay");if(!ph||!say)return;
+ const w=ph.clientWidth;
+ say.classList.toggle("left",bx<115);
+ say.classList.toggle("right",bx>w-150);
+ say.classList.toggle("below",by<165);
+}
+function startBuddy(){
+ if(bStarted){moveBuddy(false);return;}
+ bStarted=true;
+ const bd=$("#buddy");
+ bx=Math.max(18,($("#phone").clientWidth||390)-86);
+ by=118;
+ bd.style.transform=`translate3d(${bx}px,${by}px,0)`;
+ setTimeout(()=>moveBuddy(false),500);
+ clearInterval(buddyTimer);
+ buddyTimer=setInterval(()=>{if(!$("#buddySay").classList.contains("on"))moveBuddy(false);},2900);
+}
+function speakBuddy(){
+ try{
+  if(!("speechSynthesis" in window))return;
+  window.speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance("What are you doing, share your experience, find the job");
+  u.rate=1.02;u.pitch=1.18;
+  window.speechSynthesis.speak(u);
+ }catch(e){}
+}
+$("#buddyHit").onclick=()=>{
+ moveBuddy(true);
+ const say=$("#buddySay");
+ placeBubble();
+ say.classList.add("on");
+ speakBuddy();
+ clearTimeout(buddyHide);
+ buddyHide=setTimeout(()=>say.classList.remove("on"),6500);
+};
+$("#buddyX").onclick=e=>{e.stopPropagation();$("#buddySay").classList.remove("on");clearTimeout(buddyHide);};
+$("#buddyShare").onclick=e=>{e.stopPropagation();$("#buddySay").classList.remove("on");go("exp");setTimeout(share,120);};
+$("#buddyJob").onclick=e=>{e.stopPropagation();$("#buddySay").classList.remove("on");go("jobs");};
 </script></body></html>
